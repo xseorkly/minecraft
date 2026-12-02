@@ -15,17 +15,20 @@ https://xseorkly.github.io/techno-3e/minecraft/
 - Scripts MakeCode des défis 13 à 15, manifeste du pack source et fichier de recette de tests.
 - Notices d'installation et de documentation.
 
-## Ressources binaires restant à synchroniser
+## Ressources binaires
 
-La copie n'est pas encore intégrale : **76 fichiers binaires** du dépôt source n'ont pas pu être ajoutés par l'interface de transfert utilisée pour cette opération. Il s'agit de :
-- 42 captures d'écran JPG (défis et prise en main) ;
-- 33 mondes Minecraft au format `.mcworld` ;
-- 1 pack `.mcpack` ;
-- 1 autre ressource binaire référencée dans le dossier des ressources.
+La copie est désormais **intégrale** : les 76 fichiers binaires ont été ajoutés le 2 décembre 2026 depuis la version d'origine :
+- 42 captures d'écran JPG (`captures/premiers-pas/` et `captures/defis/`) ;
+- 33 mondes Minecraft `.mcworld` (`fichiers/mondes/` : monde « Premiers pas » et mondes élève et corrigé des 16 défis) ;
+- le pack de comportement `fichiers/Technologie_16_defis.mcpack`.
 
-En conséquence, les liens vers ces fichiers ne fonctionneront pas encore dans cette copie. Les pages, fiches, scripts et sources texte sont bien présents.
+## Navigation
 
-Le site source reste accessible ici :
+- `index.html` est le portail à deux entrées ; chaque page propose un lien « Portail des parcours » en tête du menu.
+- `debut.html` est l'accueil du parcours « Je débute » : les liens « Accueil élève », le fil d'Ariane et le logo y renvoient.
+- Les tutoriels vidéo figurent dans la rubrique « Démarrer » du menu de toutes les pages.
+
+L’ancienne version reste accessible ici :
 https://xseorkly.github.io/techno-3e/minecraft/
 
 Guide pédagogique indépendant · Technologie collège · Décembre 2026.
