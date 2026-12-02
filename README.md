@@ -5,7 +5,9 @@ https://xseorkly.github.io/techno-3e/minecraft/
 
 ## Contenu transféré
 
-- Site multi-pages : accueil, prise en main, commandes, glossaire, tutoriels vidéo, programmation, redstone, projet écoquartier et espace enseignant.
+- Portail d'accueil à deux entrées : « Minecraft – Je débute » et « Minecraft – Mission Nouvelle Terre ».
+- Parcours « Je débute » conservé dans `debut.html` ; le portail `index.html` renvoie vers le projet Mission Nouvelle Terre publié dans `techno-3e/mission-nouvelle-terre`.
+- Site multi-pages du parcours débutant : prise en main, commandes, glossaire, tutoriels vidéo, programmation, redstone, projet écoquartier et espace enseignant.
 - Les 16 pages de défis.
 - Les 32 fiches HTML (16 fiches élèves et 16 corrections).
 - Feuille de style et scripts du site, dont `app.js`, `v4.js` et `v4-data.js`.
