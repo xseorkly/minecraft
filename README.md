@@ -16,7 +16,7 @@ https://xseorkly.github.io/techno-3e/minecraft/
 ## Ressources binaires restant à synchroniser
 
 La copie n'est pas encore intégrale : **76 fichiers binaires** du dépôt source n'ont pas pu être ajoutés par l'interface de transfert utilisée pour cette opération. Il s'agit de :
-- 41 captures d'écran JPG (défis et prise en main) ;
+- 42 captures d'écran JPG (défis et prise en main) ;
 - 33 mondes Minecraft au format `.mcworld` ;
 - 1 pack `.mcpack` ;
 - 1 autre ressource binaire référencée dans le dossier des ressources.
