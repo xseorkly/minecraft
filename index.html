@@ -48,6 +48,17 @@ h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.15;margin:14px 0 10px}
 .redstone .chips b{color:#ffb4a9}
 .redstone .action{color:#ff9a8f}
 @media(max-width:720px){.card.redstone{grid-template-columns:1fr}.redstone .pic{max-width:220px}}
+.card.route{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(20px,3vw,40px);align-items:center;background:linear-gradient(135deg,#3a2a10,#13283a 55%,#1c3328);border-color:#c9902f}
+.card.route:hover,.card.route:focus-visible{border-color:#ffc861}
+.route .pic{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 14px 22px #0007)}
+.route .tag{background:#45330f;color:#ffd98a}
+.route .new{display:inline-block;margin-left:8px;border-radius:30px;padding:4px 11px;background:#ffc861;color:#2a1c04;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.route h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.route .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.route .chips li{border:1px solid #7a5d2a;border-radius:10px;padding:6px 11px;font-size:.86rem;color:#fff1d6;background:#ffffff0d}
+.route .chips b{color:#ffd98a}
+.route .action{color:#ffc861}
+@media(max-width:720px){.card.route{grid-template-columns:1fr}.route .pic{max-width:220px}}
 footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 @media(max-width:720px){.cards{grid-template-columns:1fr}.card{min-height:340px}.art{height:105px;font-size:4.5rem}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -57,7 +68,7 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <header><div class="brand">MINECRAFT EDUCATION<span>Technologie · collège</span></div></header>
 <main>
 <section class="intro">
-<div class="eyebrow">Quatre parcours pédagogiques</div>
+<div class="eyebrow">Cinq parcours pédagogiques</div>
 <h1>Bienvenue dans Minecraft</h1>
 <p>Choisis ton parcours pour découvrir, expérimenter et concevoir dans Minecraft Education.</p>
 </section>
@@ -80,6 +91,16 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <p>Épisode 1 (4e) : concevoir une passerelle solide, éclairée automatiquement la nuit. Épisode 2 (3e) : automatiser un pont mobile qui laisse passer les bateaux sans jamais mettre les usagers en danger. Capteurs, logique, algorithmes, programmes et essais réels.</p>
 <ul class="chips"><li><b>2 × 8</b> séances</li><li>🔌 Redstone et logique</li><li>🧪 Essais réels et micro:bit</li><li>📝 Carnet de bord élève</li><li>🔒 Espace enseignant</li><li>📶 100 % hors ligne</li></ul>
 <span class="action">Prendre la route <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="card route" href="route-intelligente/index.html">
+<svg class="pic" viewBox="0 0 220 140" aria-hidden="true"><rect width="220" height="140" rx="14" fill="#1d3b33"/><path d="M0 92 L220 82 L220 140 H0Z" fill="#4f8a4a"/><path d="M-10 140 L88 78 L132 78 L230 140Z" fill="#3a474c"/><path d="M110 82 L114 140" stroke="#ffe7a6" stroke-width="3" stroke-dasharray="9 8"/><rect x="18" y="50" width="44" height="40" fill="#f4ba68"/><path d="M14 50 L40 32 L66 50Z" fill="#2f6f5b"/><rect x="158" y="46" width="44" height="42" fill="#e1ac88"/><path d="M154 46 L180 28 L206 46Z" fill="#2f6f5b"/><path d="M78 96 V58 h10" fill="none" stroke="#c9d2cf" stroke-width="3"/><rect x="86" y="54" width="13" height="7" rx="2" fill="#ffd56e"/><circle cx="92" cy="64" r="13" fill="#ffd56e" opacity=".25"/><path d="M150 96 V58 h-10" fill="none" stroke="#c9d2cf" stroke-width="3"/><rect x="128" y="54" width="13" height="7" rx="2" fill="#5a6a66"/><rect x="96" y="112" width="28" height="5" rx="2" fill="#d64535"/><path d="M110 112 V104" stroke="#d64535" stroke-width="3"/></svg>
+<div>
+<span class="tag">Séquence de technologie · 4e</span><span class="new">Nouveau</span>
+<h2>Redstone Road · la route intelligente</h2>
+<p>La municipalité de Redstone City confie une mission aux élèves&nbsp;: automatiser l’éclairage, l’accès ou la signalisation du quartier. Cahier des charges, logique ET / OU / NON, programme MakeCode, prototype testé dans Minecraft, puis transfert vers une porte automatique réelle.</p>
+<ul class="chips"><li><b>6</b> séances de 90 min</li><li>🎯 3 missions au choix</li><li>🧪 Laboratoires interactifs</li><li>📄 Fiches élèves PDF</li><li>🧱 Monde construit par Code Builder</li><li>🔒 Espace enseignant</li></ul>
+<span class="action">Moderniser Redstone City <span aria-hidden="true">→</span></span>
 </div>
 </a>
 <a class="card" href="debut.html">
