@@ -1,0 +1,34 @@
+REDSTONE ROAD — Modifications après audit (décembre 2026)
+
+PÉDAGOGIE
+- Missions rééquilibrées : A = présence ET obscurité (capteur de lumière du jour inversé) ; B = présence ET autorisation (inchangée, bonus revu) ; C = présence OU demande, voyant vert par NON.
+- Exigence E4 remplacée : « Ne pas se déclencher à tort : 0 activation sur 5 essais de cas négatifs » (l’ancien critère ≤ 2 s était toujours satisfait dans Minecraft).
+- S5 : mesure image par image supprimée ; mesure de l’emprise, comptage des composants, comparaison du temps de réaction avec une porte réelle ; 5 cas négatifs testés ; billet de sortie fondé sur des données de porte réelle.
+- S3 : le modèle du programme est masqué jusqu’à la modification dans MakeCode.
+- S6 : forum ramené à 20 min, présentation en 2 min ; créneaux 0–85 min.
+- Toutes les séances sont minutées en créneaux couvrant 0 à 90 min (ajout « Repérer les composants » en S2 et « Synthèse et billet de sortie » en fin de séance).
+- Procédure d’export/import des mondes (.mcworld) ajoutée au laboratoire et aux séances S4 et S5.
+- Laboratoire : carte « Capteur de lumière du jour » et aides graduées « Construire un ET » (3 niveaux), « Obtenir un NON », « Détecter l’obscurité ».
+
+TECHNIQUE
+- Brouillons des billets de sortie : stockage limité à l’onglet (sessionStorage), bouton « Effacer ma réponse », suppression des anciens brouillons localStorage (postes partagés).
+- Lien « Correction (professeur) » retiré du menu élève.
+- Étiquettes de formulaire ajoutées, descriptions accessibles des schémas, lien d’évitement, meta description, favicon.
+- Espace professeur : le déverrouillage ne signale plus « mot de passe incorrect » si un élément du contenu déchiffré est absent.
+
+FICHES ET PDF
+- Interligne 8 mm, zones de réponse étendues pour remplir chaque page, schéma de la S6 masqué à l’impression (illisible à petite taille).
+- Les 7 PDF ont été régénérés à partir des fiches HTML.
+
+ESPACE PROFESSEUR (rechiffré, même mot de passe)
+- Préparation : parcelles 15 × 15 par mission, capteur de lumière du jour et voyant vert, commandes /time pour tester la mission A, renvoi aux aides graduées, monde à construire par programme.
+- S4 à S6 : déroulés alignés sur les pages élèves (mesures S5, cas négatifs E4, forum 5–25, évaluation 40–80, report possible).
+- Corrigés S1, S2, S4, S5 : nouvelles missions A et C, nouvelle E4, nouvelles tables d’états, nouveau billet de sortie S5.
+- Évaluation sommative inchangée (garage à vélos réel : le seuil de 2 s y reste pertinent).
+
+MONDE MINECRAFT
+- Programme Code Builder professeur/redstone-road-monde.js : construit l’accueil S2, le laboratoire libre, les stations OU/NON/ET, les trois parcelles 15 × 15 des missions et trois stations de panne ; commandes de téléportation.
+- Espace professeur, partie 2 bis : plan, mise en place pas à pas, commandes, liste de contrôle, dépannage, programme à copier ou télécharger.
+
+À FAIRE
+- Lancer le programme une première fois dans Minecraft Education, cocher la liste de contrôle, exporter le monde .mcworld.
