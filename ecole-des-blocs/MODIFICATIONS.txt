@@ -1,0 +1,29 @@
+École des blocs — modifications de la version 1.1 (audit du 8 décembre 2026)
+
+ERREURS CORRIGÉES
+- Défi 09 : le couloir offre réellement 3 blocs de passage (coque Z=1..5) ; ouvertures de 3 × 3.
+- Défi 13 : les bandes vitrées passent à Y=2, 6, 10 (la porte coupait la première bande).
+- Défi 16 : vraie rivière (eau), tablier au niveau du sol (plus de marche), pont 13 × 5 avec 3 blocs de passage.
+- Défi 18 : le programme commence par « Agent : se téléporter vers le joueur ».
+- Défi 20 : consigne, critères et corrigé cohérents : plaque de pression + lampe Redstone au contact.
+- Défis 21 et 24 : portes tournées vers le chemin.
+- Défi 23 : le hall a une entrée depuis l'extérieur.
+- Défi 12 : consigne précisée (une maison tous les 10 blocs, 5 blocs d'espace).
+
+SUPPRIMÉ
+- Notes de travail visibles (LISEZ-MOI, Ressources) ; disclaimer répété sur chaque page (une seule mention, page Ressources).
+- Programme de départ affiché deux fois dans chaque défi.
+- « Je retiens » qui recopiait l'indice.
+
+AMÉLIORÉ / AJOUTÉ
+- Niveau 5 « Je construis un monde entier » : défis 25 (origine fixe, coordonnées du monde), 26 (commande à paramètre), 27 (constructeur de monde : fonction, cloner, sphère, limites).
+- Fonctions avec paramètres (défis 15, 17, 24) ; dictionnaire des blocs complété (fonction à paramètres, Agent téléporter, position du monde, commande à paramètre, cloner, sphère, limites).
+- « Je retiens » réécrit pour chaque défi ; page « Bilans de niveau » (trace écrite + 3 questions).
+- Carnet de l'élève : toutes les réponses sont gardées sur le poste, exportables, importables, imprimables.
+- Espace enseignant : parcours (express enseignant, initiation, programmation, construire un monde), progression, lien programme, protocole de test.
+- Modèles 3D recalculés à partir des corrigés (repère d'axes, position du joueur) ; comptages vérifiés.
+- Laboratoires : repère 3D lisible avec +X/+Z/+Y, mur sans zone vide, espacement des lampadaires proportionnel.
+- Débordement mobile corrigé ; signature en pied de page.
+
+À FAIRE PAR L'ENSEIGNANT
+- Tester en jeu les défis 01, 06, 14, 15, 18 et 27 (noms français des blocs selon la version).
