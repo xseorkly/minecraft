@@ -16,3 +16,6 @@ AJOUTÉ / AMÉLIORÉ
 - Accès public : présentation et liens vers l'École des blocs et l'Atelier des mondes.
 - Chiffrement conservé (PBKDF2 210 000 itérations + AES-GCM), même mot de passe.
 - Signature en pied de page.
+
+
+Version 1.2 — nouveau style « écran-titre » (inspiré de presiderlabce.fr) : police Figtree, bleu nuit et bleu électrique, ombres décalées, étiquettes inclinées, menu latéral en bandes. Contenu inchangé.
