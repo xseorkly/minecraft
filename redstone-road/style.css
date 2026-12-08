@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap');
 /* Redstone Road — technologie cycle 4 & Minecraft Education — feuille de style unique */
 :root{
   --rouge:#b3261e;--rouge-f:#7f1a14;--rouge-c:#fbe9e7;
@@ -136,3 +137,52 @@ figcaption{font-size:.85rem;color:var(--doux);margin-top:6px}
   h2{break-after:avoid}
   a{color:inherit;text-decoration:none}
 }
+/* ==== Thème « écran-titre » portail v1.2 (inspiré de presiderlabce.fr) ==== */
+
+:root{--navy:#0a0c24;--navy2:#0f1650;--indigo:#1f2f9c;--blue:#2459e8;--blue-l:#2f6bff;--amber:#ffb400;--green-j:#00a05a;--red-j:#e6261f;
+--ink-j:#0b0b10;--mute-j:#5a5f6b;--line-j:#e3e5ea;--panel-j:#f5f6f8;--soft-j:#eaf0ff}
+body{font-family:Figtree,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--panel-j);color:var(--ink-j)}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em}
+::selection{background:var(--blue-l);color:#fff}
+th{background:var(--navy)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.topbar{background:#fff!important;color:var(--navy)!important;box-shadow:0 4px 0 var(--navy),0 10px 0 var(--sig)!important;border-bottom:0!important;backdrop-filter:none}
+.topbar .brand{color:var(--navy)!important;font-weight:800}
+.topbar .brand small{color:var(--mute-j)!important;opacity:1}
+.espace a{background:var(--navy)!important;color:#fff!important;border:0!important;border-radius:9px!important;padding:6px 11px;font-weight:600;box-shadow:3px 3px 0 var(--blue-l);text-decoration:none;transition:transform .12s,background .12s}
+.espace a:hover{background:var(--blue)!important;color:#fff!important;transform:translate(-1px,-1px)}
+.espace a.actif{background:var(--sig-btn)!important;color:var(--sig-ink)!important;box-shadow:3px 3px 0 var(--navy)}
+.menubtn{color:var(--navy)!important;border-color:var(--navy)!important}
+.sidebar{background:var(--navy) radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px) 0 0/14px 14px!important;border:0!important;border-radius:0!important;box-shadow:6px 6px 0 var(--blue-l);color:#fff}
+.sidebar a{color:#e9ecff!important;border-radius:0!important;border-bottom:0!important;transition:background .12s,transform .12s}
+.sidebar a:hover{background:var(--blue)!important;color:#fff!important;transform:translateX(3px)}
+.sidebar a.courant{background:#fff!important;color:var(--navy)!important;font-weight:800;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--blue-l);position:relative}
+.sidebar a.courant:before{content:'▶';position:absolute;left:-9px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--amber)}
+.sidebar h3{color:var(--amber)!important;letter-spacing:1.3px}
+.sidebar .pill{background:var(--amber);color:var(--navy)}
+.hero{background:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.6px) 0 0/16px 16px,linear-gradient(115deg,transparent 62%,rgba(47,107,255,.35) 62%,rgba(47,107,255,.35) 70%,transparent 70%,transparent 76%,rgba(47,107,255,.22) 76%,rgba(47,107,255,.22) 80%,transparent 80%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,var(--indigo) 100%)!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:8px 8px 0 var(--sig)!important}
+.hero h1{display:inline-block;background:#fff;color:var(--navy)!important;padding:4px 20px 8px;box-shadow:8px 8px 0 var(--blue-l);transform:rotate(-2deg);margin:12px 0 22px;max-width:100%;line-height:1.1}
+.hero p{color:#e6ebff!important}
+.hero .kicker{display:inline-block;background:#fff!important;color:var(--navy)!important;opacity:1!important;padding:5px 14px;font-weight:800;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;box-shadow:5px 5px 0 var(--sig);transform:rotate(-3deg);margin-bottom:10px}
+a.carte{border-radius:0!important;border:2px solid var(--navy)!important;box-shadow:6px 6px 0 var(--blue-l)!important;transition:transform .14s,box-shadow .14s,background .14s}
+a.carte:hover{background:var(--blue)!important;color:#fff!important;transform:rotate(-1deg) translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)!important}
+a.carte:hover *{color:#fff!important}
+.carte:not(a){border-radius:0!important;border:2px solid var(--navy)!important;box-shadow:6px 6px 0 var(--line-j)!important}
+.carte{background:#fff}
+.btn{border-radius:0!important;background:var(--blue)!important;color:#fff!important;border:2px solid var(--navy)!important;font-weight:700;box-shadow:4px 4px 0 var(--navy)!important;transition:transform .12s,box-shadow .12s}
+.btn:hover{background:var(--navy)!important;color:#fff!important;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue-l)!important}
+.btn.sec{background:#fff!important;color:var(--navy)!important;box-shadow:4px 4px 0 var(--blue-l)!important}
+.btn.sec:hover{background:var(--blue)!important;color:#fff!important}
+.box{border-radius:0 8px 8px 0!important;border-left-width:6px!important}
+details.aide{border-radius:0!important}
+.badge{border-radius:99px}
+.gate{border-radius:0!important;border:2px solid var(--navy)!important;box-shadow:6px 6px 0 var(--sig)!important}
+main h2{border-left:6px solid var(--sig);padding-left:12px}
+
+@media print{
+*{box-shadow:none!important;transform:none!important}
+.hero,.hero-home,.banner{background:none!important;color:#111!important}
+.hero h1,.hero-home h1,.banner h1,.page-title h1{background:none!important;color:#111!important;padding:0!important}
+th{background:#eee!important;color:#111!important}
+}
+:root{--sig:#e6261f;--sig-btn:#e6261f;--sig-ink:#fff}
