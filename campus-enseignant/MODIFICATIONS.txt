@@ -1,0 +1,18 @@
+Campus enseignant — modifications de la version 1.1 (audit du 8 décembre 2026)
+
+ERREURS CORRIGÉES
+- Les 24 guides reprenaient les corrigés erronés de l'École des blocs 1.0 (défis 09, 13, 16, 18, 20, 21, 23, 24) : corrigés réalignés sur l'École des blocs 1.1.
+- « Éléments attendus » identiques pour les 24 défis (phrase générique) : remplacés par une réponse attendue propre à chaque question.
+- Le contenu ne correspondait plus au parcours élève (24 défis au lieu de 27, fonctions sans paramètres).
+
+SUPPRIMÉ
+- Notes de travail visibles (« guide non consulté intégralement », « aucun essai réalisé », « ancienne adresse »), disclaimer répété.
+
+AJOUTÉ / AMÉLIORÉ
+- 27 guides : niveau 5 « Je construis un monde entier ».
+- Chaque guide : modèle 3D, déroulé minuté, programme de départ et correction, validation, trace écrite, réponse attendue, différenciation, liens vers la page élève, la fiche et la technique de l'Atelier.
+- Nouvelles sections : progression et parcours (express enseignant, initiation, programmation, construire un monde), utiliser l'Atelier des mondes, seconde évaluation /20 (niveaux 3 à 5) avec corrigé.
+- Navigation par sommaire latéral, liens directs (#defi09…), bouton d'impression par guide, guide précédent / suivant, session conservée jusqu'à la fermeture de l'onglet, bouton « Verrouiller ».
+- Accès public : présentation et liens vers l'École des blocs et l'Atelier des mondes.
+- Chiffrement conservé (PBKDF2 210 000 itérations + AES-GCM), même mot de passe.
+- Signature en pied de page.

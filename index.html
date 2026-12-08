@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portail des parcours Minecraft Education en technologie : Je débute, Mission Nouvelle Terre, Mon quartier durable en 2050, Redstone Road, Route intelligente, École des blocs et Atelier des mondes.">
+<meta name="description" content="Portail des parcours Minecraft Education en technologie : Je débute, Mission Nouvelle Terre, Mon quartier durable en 2050, Redstone Road, Route intelligente, École des blocs, Atelier des mondes et Campus enseignant.">
 <title>Minecraft Education — Portail des parcours</title>
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#285273;--text:#eef7ff;--muted:#b9cddd;--cyan:#76e2ff;--green:#a4efb5;--gold:#ffda83}
@@ -81,6 +81,17 @@ h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.15;margin:14px 0 10px}
 .atelier .chips b{color:#bcd6ff}
 .atelier .action{color:#9cc2ff}
 @media(max-width:720px){.card.atelier{grid-template-columns:1fr}.atelier .pic{max-width:220px}}
+.card.campus{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(20px,3vw,40px);align-items:center;background:linear-gradient(135deg,#2c2414,#13283a 55%,#2a1f33);border-color:#c9a24a}
+.card.campus:hover,.card.campus:focus-visible{border-color:#ffd77a}
+.campus .pic{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 14px 22px #0007)}
+.campus .tag{background:#3d3215;color:#ffe2a0}
+.campus .new{display:inline-block;margin-left:8px;border-radius:30px;padding:4px 11px;background:#ffd77a;color:#2a1f05;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.campus h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.campus .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.campus .chips li{border:1px solid #6b5a2e;border-radius:10px;padding:6px 11px;font-size:.86rem;color:#fff3d6;background:#ffffff0d}
+.campus .chips b{color:#ffe2a0}
+.campus .action{color:#ffd77a}
+@media(max-width:720px){.card.campus{grid-template-columns:1fr}.campus .pic{max-width:220px}}
 footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 @media(max-width:720px){.cards{grid-template-columns:1fr}.card{min-height:340px}.art{height:105px;font-size:4.5rem}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -90,7 +101,7 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <header><div class="brand">MINECRAFT EDUCATION<span>Technologie · collège</span></div></header>
 <main>
 <section class="intro">
-<div class="eyebrow">Sept parcours pédagogiques</div>
+<div class="eyebrow">Sept parcours et un campus enseignant</div>
 <h1>Bienvenue dans Minecraft</h1>
 <p>Choisis ton parcours pour découvrir, expérimenter et concevoir dans Minecraft Education.</p>
 </section>
@@ -143,6 +154,16 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <p>Crée les bâtiments, les salles et les environnements de tes séquences : techniques de construction, générateur de salles avec modèle 3D, et un premier module pour chaque grande mission du portail.</p>
 <ul class="chips"><li><b>14</b> techniques</li><li>🏗️ Générateur de salles</li><li>🧭 3 grandes missions</li><li>🌍 Origine fixe, clonage</li><li>💡 Astuces Education</li></ul>
 <span class="action">Ouvrir l’atelier <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="card campus" href="campus-enseignant/index.html">
+<svg class="pic" viewBox="0 0 240 160" aria-hidden="true"><rect x="30" y="26" width="120" height="112" rx="8" fill="#fff3d6"/><rect x="30" y="26" width="120" height="22" rx="8" fill="#c9a24a"/><path d="M46 66h88M46 82h88M46 98h60M46 114h76" stroke="#9c8a5c" stroke-width="5" stroke-linecap="round"/><path d="M52 66l6 6 10-12" stroke="#2e9b6a" stroke-width="4" fill="none"/><g transform="translate(176,92)"><rect x="-26" y="-6" width="52" height="44" rx="8" fill="#ffd77a"/><path d="M-16 -6v-12a16 16 0 0 1 32 0v12" stroke="#ffd77a" stroke-width="7" fill="none"/><circle cx="0" cy="14" r="6" fill="#2a1f05"/><rect x="-2" y="16" width="4" height="12" fill="#2a1f05"/></g></svg>
+<div>
+<span class="tag">Espace enseignant · protégé</span><span class="new">Nouveau</span>
+<h2>Campus enseignant</h2>
+<p>Le guide du professeur de l’École des blocs et de l’Atelier des mondes : un guide par défi avec corrigés et réponses attendues, progression, différenciation et évaluations.</p>
+<ul class="chips"><li><b>27</b> guides de défis</li><li>✅ Corrigés et réponses attendues</li><li>🧭 Parcours et progression</li><li>📝 2 évaluations /20</li><li>🔒 Mot de passe</li></ul>
+<span class="action">Entrer dans le campus <span aria-hidden="true">→</span></span>
 </div>
 </a>
 <a class="card" href="debut.html">
