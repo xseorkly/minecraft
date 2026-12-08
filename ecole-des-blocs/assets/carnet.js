@@ -13,7 +13,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function vue(){var ks=keys().filter(function(k){return k!=='identite';}),h='',last='';
   ks.forEach(function(k){var o=g(k);if(!o||o.v===''||o.v===false)return;var grp=k.split('-')[0];
     if(grp!==last){h+='<div class="carnet-def"><h3>'+esc(o.p||grp)+'</h3></div>';last=grp;}
-    h+='<p class="q">'+esc(o.l||k)+'</p><div class="r">'+(o.v===true?'✔':esc(o.v))+'</div>';});
+    var isImg=typeof o.v==='string'&&o.v.indexOf('data:image')===0;h+='<p class="q">'+esc(o.l||k)+'</p>'+(isImg?'<img class="croquis" src="'+o.v+'" alt="'+esc(o.l||'croquis')+'">':'<div class="r">'+(o.v===true?'✔':esc(o.v))+'</div>');});
   return h||'<p class="muted">Ton carnet est encore vide.</p>';}
 window.EDB={carnet:function(){
   var v=document.getElementById('vue');v.innerHTML=vue();
