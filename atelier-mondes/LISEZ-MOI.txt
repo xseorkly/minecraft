@@ -1,0 +1,6 @@
+Atelier des mondes — Minecraft Education et MakeCode (Version 1.1)
+Conception : EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
+
+14 techniques de construction, un générateur de salles (plan, modèle 3D, programme), trois grandes missions reliées aux parcours du portail, des astuces Education.
+Site compagnon de l’École des blocs (../ecole-des-blocs/).
+Les modèles 3D sont calculés à partir des programmes affichés ; programmes à tester dans Minecraft Education.

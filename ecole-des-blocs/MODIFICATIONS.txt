@@ -1,2 +1,3 @@
 
 - Atelier de dessin dans chaque défi (étape 2) : crayon, blocs sur la grille, ligne, cote, rectangle, cercle, texte, gomme, 12 couleurs, épaisseur, repère vue de dessus / vue de face, annuler / rétablir, export PNG ; croquis gardé dans le carnet.
+- Modèles 3D vus depuis l'entrée : portes et fenêtres désormais visibles.
