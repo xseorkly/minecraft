@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portail des parcours Minecraft Education en technologie : Je débute, Mission Nouvelle Terre, Mon quartier durable en 2050, Redstone Road, Route intelligente et École des blocs.">
+<meta name="description" content="Portail des parcours Minecraft Education en technologie : Je débute, Mission Nouvelle Terre, Mon quartier durable en 2050, Redstone Road, Route intelligente, École des blocs et Atelier des mondes.">
 <title>Minecraft Education — Portail des parcours</title>
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#285273;--text:#eef7ff;--muted:#b9cddd;--cyan:#76e2ff;--green:#a4efb5;--gold:#ffda83}
@@ -70,6 +70,17 @@ h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.15;margin:14px 0 10px}
 .ecole .chips b{color:#d6c6ff}
 .ecole .action{color:#c4adff}
 @media(max-width:720px){.card.ecole{grid-template-columns:1fr}.ecole .pic{max-width:220px}}
+.card.atelier{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(20px,3vw,40px);align-items:center;background:linear-gradient(135deg,#132a4a,#13283a 55%,#1d3a33);border-color:#5b8fd6}
+.card.atelier:hover,.card.atelier:focus-visible{border-color:#9cc2ff}
+.atelier .pic{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 14px 22px #0007)}
+.atelier .tag{background:#1d3558;color:#bcd6ff}
+.atelier .new{display:inline-block;margin-left:8px;border-radius:30px;padding:4px 11px;background:#9cc2ff;color:#0d1c33;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.atelier h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.atelier .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.atelier .chips li{border:1px solid #3d5f8a;border-radius:10px;padding:6px 11px;font-size:.86rem;color:#e3eeff;background:#ffffff0d}
+.atelier .chips b{color:#bcd6ff}
+.atelier .action{color:#9cc2ff}
+@media(max-width:720px){.card.atelier{grid-template-columns:1fr}.atelier .pic{max-width:220px}}
 footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 @media(max-width:720px){.cards{grid-template-columns:1fr}.card{min-height:340px}.art{height:105px;font-size:4.5rem}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -79,7 +90,7 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <header><div class="brand">MINECRAFT EDUCATION<span>Technologie · collège</span></div></header>
 <main>
 <section class="intro">
-<div class="eyebrow">Six parcours pédagogiques</div>
+<div class="eyebrow">Sept parcours pédagogiques</div>
 <h1>Bienvenue dans Minecraft</h1>
 <p>Choisis ton parcours pour découvrir, expérimenter et concevoir dans Minecraft Education.</p>
 </section>
@@ -122,6 +133,16 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <p>Apprends à programmer avec les blocs MakeCode pour construire dans Minecraft : du premier bloc posé jusqu’au monde entier construit par programme.</p>
 <ul class="chips"><li><b>27</b> défis</li><li><b>5</b> niveaux</li><li>🧩 Boucles, variables, fonctions</li><li>🌍 Construire un monde</li><li>📝 Carnet et fiches</li><li>🎓 Espace enseignant</li></ul>
 <span class="action">Entrer dans l’école <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="card atelier" href="atelier-mondes/index.html">
+<svg class="pic" viewBox="0 0 240 160" aria-hidden="true"><rect x="12" y="12" width="96" height="96" fill="#e1ca9e" stroke="#738ba3" stroke-width="8"/><rect x="50" y="8" width="20" height="8" fill="#fff"/><rect x="8" y="48" width="8" height="24" fill="#89cce8"/><rect x="104" y="48" width="8" height="24" fill="#89cce8"/><path d="M12 124h96M12 118v12M108 118v12" stroke="#bcd6ff" stroke-width="2"/><text x="60" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#bcd6ff">10 blocs</text><g transform="translate(170,70)"><polygon points="0,-34 50,-10 0,14 -50,-10" fill="#e7e5df"/><polygon points="-50,-10 0,14 0,64 -50,40" fill="#b8b6b1"/><polygon points="50,-10 0,14 0,64 50,40" fill="#cfcdc8"/><polygon points="-30,8 -18,14 -18,40 -30,34" fill="#5b4a2a"/><polygon points="16,18 34,9 34,25 16,34" fill="#86cfe5"/></g></svg>
+<div>
+<span class="tag">Construire des mondes · MakeCode</span><span class="new">Nouveau</span>
+<h2>Atelier des mondes</h2>
+<p>Crée les bâtiments, les salles et les environnements de tes séquences : techniques de construction, générateur de salles avec modèle 3D, et un premier module pour chaque grande mission du portail.</p>
+<ul class="chips"><li><b>14</b> techniques</li><li>🏗️ Générateur de salles</li><li>🧭 3 grandes missions</li><li>🌍 Origine fixe, clonage</li><li>💡 Astuces Education</li></ul>
+<span class="action">Ouvrir l’atelier <span aria-hidden="true">→</span></span>
 </div>
 </a>
 <a class="card" href="debut.html">

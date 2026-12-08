@@ -1,0 +1,20 @@
+Atelier des mondes — modifications de la version 1.1 (audit du 8 décembre 2026)
+
+ERREURS CORRIGÉES
+- Couloirs et jonctions : le couloir offre réellement 3 blocs de passage (il n'en offrait qu'un, en contradiction avec la page Astuces).
+- Mission « quartier durable » : les portes des logements donnent sur le chemin (elles étaient du côté opposé).
+- Mission « Redstone Road » : le premier module correspond enfin à la séquence (passerelle au-dessus de la rivière, garde-corps, repères lumineux) au lieu de bancs de laboratoire.
+- Générateur : les éclairages ne flottent plus quand le toit est désactivé ; fenêtres centrées quel que soit la profondeur.
+- Mise en page incohérente : la barre latérale manquait sur les pages techniques.
+
+SUPPRIMÉ
+- Notes de travail visibles (LISEZ-MOI, Ressources, « ce site ne modifie pas les mondes existants »), disclaimer répété en pied de page.
+
+AJOUTÉ / AMÉLIORÉ
+- 4 nouvelles techniques : Ponts et franchissements, Origine fixe et plan de monde, Bâtiments réglables (paramètre), Dupliquer et sculpter (cloner, sphère, limites).
+- Bâtiments modulaires : fonction avec paramètre.
+- Générateur : modèle 3D calculé en direct (vu depuis l'entrée), porte de 1 ou 3 blocs, volume creux en une instruction, total de blocs.
+- Modèles 3D recalculés à partir des programmes, vus depuis l'entrée (portes et fenêtres visibles).
+- Chaque technique renvoie au défi correspondant de l'École des blocs ; chaque mission renvoie au parcours complet du portail.
+- Astuces : rubrique « Construire un grand monde » (origine fixe, limite de 32 768 blocs, zones chargées).
+- Signature en pied de page.
