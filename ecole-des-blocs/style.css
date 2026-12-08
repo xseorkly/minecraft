@@ -14,5 +14,25 @@ main.solo{max-width:1000px;margin:0 auto;padding:20px}
 .carnet-def{border-top:1px solid #cfdde2;padding-top:8px;margin-top:14px}
 .carnet-def .q{font-weight:650;margin:8px 0 2px}.carnet-def .r{white-space:pre-wrap;background:#f6faf9;border:1px solid #dce7e4;border-radius:6px;padding:6px 9px}
 .blockspace{max-width:100%}
+/* atelier de dessin */
+.dessin{border:1px solid #c6d7dc;border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.d-bar{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;background:#f1f6f8;border-bottom:1px solid #d5e3e7;align-items:center}
+.d-grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.d-btn{margin:0;min-width:38px;height:38px;padding:0 9px;border-radius:8px;background:#fff;color:#1d2b36;border:1px solid #b9cdd3;font-size:17px;line-height:1;font-weight:700}
+.d-btn.d-txt{font-size:13px}
+.d-btn:hover{background:#e3f1ee;color:#1d2b36}
+.d-btn.on{background:#007c72;color:#fff;border-color:#007c72}
+.d-col{margin:0;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9fb4bb}
+.d-col:hover{background-color:inherit}
+.d-col.on{box-shadow:0 0 0 3px #007c72}
+.d-sel{height:38px;padding:0 8px;font-size:13px}
+.d-zone{position:relative;background-color:#fff;background-image:linear-gradient(#dbe6ea 1px,transparent 1px),linear-gradient(90deg,#dbe6ea 1px,transparent 1px);background-size:calc(100% / 45) calc(100% / 22);aspect-ratio:900/440;touch-action:none}
+.d-zone.nogrid{background-image:none}
+.d-cv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.d-repere{position:absolute;inset:0;z-index:1;pointer-events:none}.d-repere svg{width:100%;height:100%}
+.d-txtin{position:absolute;z-index:3;font:600 15px system-ui,sans-serif;border:1px solid #007c72;border-radius:6px;padding:4px 6px;min-width:160px;background:#fff}
+.d-info{font-size:13px;color:#526a76;padding:6px 10px;background:#f8fbfc;border-top:1px solid #e1ecef}
+img.croquis{max-width:100%;border:1px solid #dce7e4;border-radius:8px;background:#fff}
+@media print{.d-bar,.d-info{display:none}.dessin{border:1px solid #999}}
 @media(max-width:850px){.stack{min-width:0}.block{min-width:0}}
 @media print{.navbas,aside,header nav{display:none!important}textarea,input[type=text]{border:1px solid #999}}
