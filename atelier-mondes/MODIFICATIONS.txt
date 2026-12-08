@@ -18,3 +18,6 @@ AJOUTÉ / AMÉLIORÉ
 - Chaque technique renvoie au défi correspondant de l'École des blocs ; chaque mission renvoie au parcours complet du portail.
 - Astuces : rubrique « Construire un grand monde » (origine fixe, limite de 32 768 blocs, zones chargées).
 - Signature en pied de page.
+
+
+Version 1.2 — nouveau style « écran-titre » (inspiré de presiderlabce.fr) : police Figtree, bleu nuit et bleu électrique, ombres décalées, étiquettes inclinées, menu latéral en bandes. Contenu inchangé.
