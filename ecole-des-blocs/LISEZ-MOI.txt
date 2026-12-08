@@ -1,0 +1,6 @@
+École des blocs — MakeCode et Minecraft Education (Version 1.1)
+Conception : EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
+
+Ouvrir index.html, ou déposer le contenu de ce dossier sur un hébergement web.
+27 défis en 5 niveaux, fiches imprimables, laboratoires, bilans de niveau, carnet de l’élève (stocké dans le navigateur, exportable), espace enseignant.
+Les modèles 3D sont calculés à partir des programmes-corrigés ; les programmes sont à tester dans Minecraft Education avant la classe.

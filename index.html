@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portail des parcours Minecraft Education en technologie : Je débute, Mission Nouvelle Terre, Mon quartier durable en 2050 et Redstone Road.">
+<meta name="description" content="Portail des parcours Minecraft Education en technologie : Je débute, Mission Nouvelle Terre, Mon quartier durable en 2050, Redstone Road, Route intelligente et École des blocs.">
 <title>Minecraft Education — Portail des parcours</title>
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#285273;--text:#eef7ff;--muted:#b9cddd;--cyan:#76e2ff;--green:#a4efb5;--gold:#ffda83}
@@ -59,6 +59,17 @@ h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.15;margin:14px 0 10px}
 .route .chips b{color:#ffd98a}
 .route .action{color:#ffc861}
 @media(max-width:720px){.card.route{grid-template-columns:1fr}.route .pic{max-width:220px}}
+.card.ecole{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(20px,3vw,40px);align-items:center;background:linear-gradient(135deg,#241a3d,#13283a 55%,#14333a);border-color:#8d6fd1}
+.card.ecole:hover,.card.ecole:focus-visible{border-color:#c4adff}
+.ecole .pic{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 14px 22px #0007)}
+.ecole .tag{background:#332552;color:#d6c6ff}
+.ecole .new{display:inline-block;margin-left:8px;border-radius:30px;padding:4px 11px;background:#c4adff;color:#1c1236;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.ecole h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.ecole .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.ecole .chips li{border:1px solid #5a4a86;border-radius:10px;padding:6px 11px;font-size:.86rem;color:#ece6ff;background:#ffffff0d}
+.ecole .chips b{color:#d6c6ff}
+.ecole .action{color:#c4adff}
+@media(max-width:720px){.card.ecole{grid-template-columns:1fr}.ecole .pic{max-width:220px}}
 footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 @media(max-width:720px){.cards{grid-template-columns:1fr}.card{min-height:340px}.art{height:105px;font-size:4.5rem}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -68,7 +79,7 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <header><div class="brand">MINECRAFT EDUCATION<span>Technologie · collège</span></div></header>
 <main>
 <section class="intro">
-<div class="eyebrow">Cinq parcours pédagogiques</div>
+<div class="eyebrow">Six parcours pédagogiques</div>
 <h1>Bienvenue dans Minecraft</h1>
 <p>Choisis ton parcours pour découvrir, expérimenter et concevoir dans Minecraft Education.</p>
 </section>
@@ -101,6 +112,16 @@ footer{text-align:center;color:#8da8bd;padding:20px 20px 34px;font-size:.88rem}
 <p>La municipalité de Redstone City confie une mission aux élèves&nbsp;: automatiser l’éclairage, l’accès ou la signalisation du quartier. Cahier des charges, logique ET / OU / NON, programme MakeCode, prototype testé dans Minecraft, puis transfert vers une porte automatique réelle.</p>
 <ul class="chips"><li><b>6</b> séances de 90 min</li><li>🎯 3 missions au choix</li><li>🧪 Laboratoires interactifs</li><li>📄 Fiches élèves PDF</li><li>🧱 Monde construit par Code Builder</li><li>🔒 Espace enseignant</li></ul>
 <span class="action">Moderniser Redstone City <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="card ecole" href="ecole-des-blocs/index.html">
+<svg class="pic" viewBox="0 0 240 150" aria-hidden="true"><rect x="10" y="22" width="150" height="34" rx="6" fill="#247bb6"/><text x="22" y="44" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">lors de la commande</text><rect x="28" y="60" width="150" height="30" rx="6" fill="#14854f"/><text x="40" y="80" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">pour i de 0 à 3</text><rect x="46" y="94" width="150" height="30" rx="6" fill="#a03c9c"/><text x="58" y="114" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">remplir avec…</text><g transform="translate(200,96)"><polygon points="0,-10 18,-1 0,8 -18,-1" fill="#e8bd45"/><polygon points="-18,-1 0,8 0,28 -18,19" fill="#b8902f"/><polygon points="18,-1 0,8 0,28 18,19" fill="#d2a83a"/></g><g transform="translate(212,62)"><polygon points="0,-10 18,-1 0,8 -18,-1" fill="#8b98a5"/><polygon points="-18,-1 0,8 0,28 -18,19" fill="#6c7782"/><polygon points="18,-1 0,8 0,28 18,19" fill="#7c8894"/></g></svg>
+<div>
+<span class="tag">Apprendre à programmer · MakeCode</span><span class="new">Nouveau</span>
+<h2>École des blocs</h2>
+<p>Apprends à programmer avec les blocs MakeCode pour construire dans Minecraft : du premier bloc posé jusqu’au monde entier construit par programme.</p>
+<ul class="chips"><li><b>27</b> défis</li><li><b>5</b> niveaux</li><li>🧩 Boucles, variables, fonctions</li><li>🌍 Construire un monde</li><li>📝 Carnet et fiches</li><li>🎓 Espace enseignant</li></ul>
+<span class="action">Entrer dans l’école <span aria-hidden="true">→</span></span>
 </div>
 </a>
 <a class="card" href="debut.html">
