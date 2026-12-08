@@ -1,0 +1,5 @@
+Campus enseignant — guide du professeur de l’École des blocs et de l’Atelier des mondes (Version 1.1)
+Conception : EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
+
+Une seule page (index.html). Le contenu enseignant est chiffré (PBKDF2 + AES-GCM) avec le mot de passe communiqué en formation ; il faut HTTPS ou localhost.
+27 guides de défis (corrigés, réponses attendues, trace écrite, différenciation), progression et parcours, guide de l’Atelier des mondes, deux évaluations, ressources.
