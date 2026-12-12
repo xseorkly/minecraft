@@ -1,5 +1,5 @@
 // Fichier généré par construire_site.py : ne pas modifier à la main.
-window.PROF = {"sel": "6LCCZ+c29UGiZh/s52Eq6w==", "iter": 250000};
+window.PROF = {"sel": "1AcG3KBn6HUYN4THI5hvxA==", "iter": 250000};
 window.NIVEAUX = {
  "N1": {
   "nom": "Niveau 1",
@@ -1365,7 +1365,7 @@ window.DEFIS = [
    "Construis l'allée et l'arche.",
    "Fais le travail sur cette page (parties a à e) avant d'ouvrir Code Builder.",
    "Complète l'événement « lors du déplacement (marcher) ».",
-   "Marche sur la ligne centrale, puis à côté : seul le centre s'allume."
+   "Marche (sans courir ni voler) sur la ligne centrale, puis à côté : seul le centre s'allume."
   ],
   "tp": "/tp @s 28 10 24 facing 28 10 34",
   "reperes": [
@@ -1515,7 +1515,7 @@ window.DEFIS = [
   ],
   "tester": [
    "Clique sur le bouton vert ▶ (en bas à gauche de Code Builder) pour lancer le programme. Code Builder se ferme et tu reviens dans le jeu (sinon, appuie sur Échap).",
-   "Ce programme n'a pas de commande à taper : il réagit tout seul. Marche sur l'allée, d'abord sur la ligne du milieu, puis à côté.",
+   "Ce programme n'a pas de commande à taper : il réagit tout seul. Marche normalement sur l'allée (sans courir ni voler : le programme ne réagit qu'à la marche), d'abord sur la ligne du milieu, puis à côté.",
    "Observe ce qui se passe dans ta parcelle. Si le résultat n'est pas bon : appuie sur C, corrige les blocs, clique de nouveau sur ▶ et refais le test."
   ],
   "retiens": "Une condition (« si … alors ») est soit ____________, soit ____________. Les blocs qu'elle contient ne s'exécutent que si elle est ____________.",
