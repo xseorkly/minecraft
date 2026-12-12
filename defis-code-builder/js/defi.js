@@ -1,15 +1,16 @@
 /* Page d'un défi : affichage de la fiche, réponses de l'élève, PDF et envoi au professeur. */
 (function () {
   "use strict";
-  const num = parseInt(new URLSearchParams(location.search).get("d"), 10);
-  const D = (window.DEFIS || []).find(x => x.n === num);
+  const q = (new URLSearchParams(location.search).get("d") || "").toUpperCase();
+  const D = (window.DEFIS || []).find(x => x.code === q || String(x.n) === q);
   const main = document.getElementById("main");
   if (!D) { location.href = "index.html"; return; }
-  const NN = String(D.n).padStart(2, "0");
+  const NN = D.code;
+  const NIV = (window.NIVEAUX[D.niveau] || {}).nom || D.niveau;
   document.body.className = "n" + D.niveau;
-  document.title = "Défi " + D.n + " · " + D.titre;
+  document.title = "Défi " + D.code + " · " + D.titre;
   document.getElementById("fil").innerHTML =
-    `› <a href="niveau.html?n=${D.niveau}">${D.niveau}</a> › Défi ${D.n}`;
+    `› <a href="niveau.html?n=${D.niveau.slice(1)}">${NIV}</a> › Défi ${D.code}`;
 
   // ------------------------------------------------------------------ réponses
   const CLE_REP = "defi_" + D.n;
@@ -98,8 +99,8 @@
   let li = 0;
   const sous = (t, pdf = true) => { const s = `${lettres[li++]}) ${t}`; if (pdf) PDF.push({ h3: s }); return `<h3>${esc(s)}</h3>`; };
 
-  add(`<div class="titre-defi"><h1>Défi ${D.n} · ${esc(D.titre)}</h1>
-    <p class="meta">${D.niveau} · ${esc(D.duree)} · ${esc(D.notion)}</p></div>`);
+  add(`<div class="titre-defi"><h1>Défi ${D.code} · ${esc(D.titre)}</h1>
+    <p class="meta">${NIV} · ${esc(D.duree)} · ${esc(D.notion)}</p></div>`);
 
   add(`<section class="bloc"><h2>Avant de commencer</h2>
     <p><button type="button" class="secondaire" id="ficheBtn">📄 Télécharger la fiche du défi (PDF)</button>
@@ -111,7 +112,7 @@
     <h2>Ma feuille de route</h2>${liste(D.route, true)}
     <h2>Ton point de départ</h2><p>Pour aller à ta parcelle, ouvre le chat (touche T) et tape exactement :</p>
     <p><code class="tp">${esc(D.tp)}</code></p>
-    <p>Tu arrives devant la parcelle n° ${D.n}, face à elle. Tu y trouves ces repères :</p>
+    <p>Tu arrives devant la parcelle du défi ${D.code}, face à elle. Tu y trouves ces repères :</p>
     <table><tr><th>Repère</th><th>Coordonnées</th><th>À quoi il sert</th></tr>
     ${D.reperes.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table></section>`);
 
@@ -119,7 +120,7 @@
 
   add(`<section class="bloc"><h2>2. Je programme</h2><p>${esc(D.prog_but)}</p><p><em>${esc(D.part)}</em></p>
     <div class="algo"><strong>Mots utiles</strong>${D.mots.map(m => `<div><b>${esc(m[0])}</b> : ${esc(m[1])}</div>`).join("")}</div>
-    <p><strong>Sur cette page d'abord :</strong> fais les parties ${D.niveau === "3e" ? "a) à f)" : "a) à e)"} avant d'ouvrir Code Builder.</p>`);
+    <p><strong>Sur cette page d'abord :</strong> fais les parties ${D.niveau === "N3" ? "a) à f)" : "a) à e)"} avant d'ouvrir Code Builder.</p>`);
   PDF.push({ h2: "2. Je programme" });
 
   if (D.python) {
@@ -162,7 +163,7 @@
   } else {
     const L = D.algo.lignes;
     const manquent = L.map((l, i) => (l.texte ? 0 : i + 1)).filter(Boolean);
-    add(`<p>Un algorithme, c'est la liste des étapes du programme, écrites en français, dans l'ordre. Les lignes déjà écrites correspondent aux blocs que tu as déjà. ${D.niveau === "3e" ? "Aide-toi du programme Python." : "Aide-toi des blocs ci-dessus et de la mission."}</p>`);
+    add(`<p>Un algorithme, c'est la liste des étapes du programme, écrites en français, dans l'ordre. Les lignes déjà écrites correspondent aux blocs que tu as déjà. ${D.niveau === "N3" ? "Aide-toi du programme Python." : "Aide-toi des blocs ci-dessus et de la mission."}</p>`);
     add(`<p><strong>${manquent.length === 1 ? "Il manque 1 étape : la ligne " + manquent[0] + "." :
       "Il manque " + manquent.length + " étapes : les lignes " + manquent.slice(0, -1).join(", ") + " et " + manquent[manquent.length - 1] + "."}</strong> Complète chaque phrase avec tes mots, en suivant l'ordre des numéros.</p><div class="algo">`);
     L.forEach((l, i) => {
@@ -204,7 +205,7 @@
     <div class="identite">
       <label>Nom ${`<input type="text" id="nom" value="${esc(ID.nom || "")}" autocomplete="family-name">`}</label>
       <label>Prénom <input type="text" id="prenom" value="${esc(ID.prenom || "")}" autocomplete="given-name"></label>
-      <label>Classe <input type="text" id="classe" value="${esc(ID.classe || "")}" placeholder="ex. 5eB"></label>
+      <label>Classe <input type="text" id="classe" value="${esc(ID.classe || "")}" placeholder="ex. 4B"></label>
     </div>
     <p><button type="button" id="envoyer">📨 Générer le PDF et l'envoyer au professeur</button>
        <button type="button" class="secondaire" id="telecharger">⬇ Télécharger seulement mon PDF</button></p>
@@ -247,15 +248,15 @@
   // ------------------------------------------------------------------ fiche et monde
   document.getElementById("ficheBtn").addEventListener("click", () => {
     const a = document.createElement("a");
-    a.href = `fiches/defi_${NN}.pdf`;
-    a.download = `Defi_${NN}_fiche_eleve.pdf`;
+    a.href = `fiches/${NN}.pdf`;
+    a.download = `${NN}_fiche_eleve.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
   });
-  const mondeUrl = `mondes/defi_${NN}.mcworld`;
+  const mondeUrl = `mondes/${NN}.mcworld`;
   fetch(mondeUrl, { method: "HEAD" }).then(r => {
     if (!r.ok) return;
     const a = document.getElementById("mondeLien");
-    a.href = mondeUrl; a.download = `Defi_${NN}_eleve.mcworld`; a.hidden = false;
+    a.href = mondeUrl; a.download = `${NN}_eleve.mcworld`; a.hidden = false;
     document.getElementById("mondeAbsent").hidden = true;
   }).catch(() => { });
 
@@ -305,8 +306,8 @@
     const qa = (q, k) => { texte(q, { gras: true, apres: 0.5 }); texte(reponse(k), { couleur: BLEU, retrait: 4 }); };
 
     // En-tête
-    texte(`Défi ${D.n} · ${D.titre}`, { gras: true, taille: 16, apres: 1 });
-    texte(`${D.niveau} · ${D.notion}`, { ital: true });
+    texte(`Défi ${D.code} · ${D.titre}`, { gras: true, taille: 16, apres: 1 });
+    texte(`${NIV} · ${D.notion}`, { ital: true });
     texte(`Élève : ${ident.nom.toUpperCase()} ${ident.prenom}   ·   Classe : ${ident.classe}   ·   ${new Date().toLocaleString("fr-FR")}`, { gras: true, apres: 3 });
     doc.setDrawColor(150); doc.line(M, y, M + W, y); y += 4;
 
@@ -374,7 +375,7 @@
     const pages = doc.getNumberOfPages();
     for (let p = 1; p <= pages; p++) {
       doc.setPage(p); doc.setFontSize(8); doc.setTextColor(120); doc.setFont("helvetica", "normal");
-      doc.text(nettoie(`Défi ${D.n} · ${ident.nom.toUpperCase()} ${ident.prenom} · ${ident.classe} · page ${p}/${pages}`), M, 292);
+      doc.text(nettoie(`Défi ${D.code} · ${ident.nom.toUpperCase()} ${ident.prenom} · ${ident.classe} · page ${p}/${pages}`), M, 292);
     }
     return doc;
   }
@@ -389,7 +390,7 @@
     }
     return ident;
   }
-  const nomFichier = ident => `Defi${NN}_${sansAccents(ident.classe)}_${sansAccents(ident.nom.toUpperCase())}_${sansAccents(ident.prenom)}.pdf`;
+  const nomFichier = ident => `${NN}_${sansAccents(ident.classe)}_${sansAccents(ident.nom.toUpperCase())}_${sansAccents(ident.prenom)}.pdf`;
 
   document.getElementById("telecharger").addEventListener("click", async () => {
     const ident = identite(); if (!ident) return;
@@ -414,7 +415,7 @@
       const rep = await fetch(C.URL_ENVOI, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ cle: C.CLE, defi: D.n, niveau: D.niveau, classe: ident.classe, nom: ident.nom, prenom: ident.prenom, fichier: nomFichier(ident), pdf: b64 })
+        body: JSON.stringify({ cle: C.CLE, defi: D.code, niveau: NIV, classe: ident.classe, nom: ident.nom, prenom: ident.prenom, fichier: nomFichier(ident), pdf: b64 })
       });
       const r = await rep.json();
       if (!r.ok) throw new Error(r.erreur || "refusé");

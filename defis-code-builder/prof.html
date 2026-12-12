@@ -46,16 +46,16 @@
   }
   function afficher(){
     const l=document.getElementById("liste");
-    for(const niv of ["5e","4e","3e"]){
-      const h=document.createElement("h3");h.textContent=niv;l.appendChild(h);
+    for(const niv of ["N1","N2","N3"]){
+      const h=document.createElement("h3");h.textContent=NIVEAUX[niv].nom;l.appendChild(h);
       for(const d of DEFIS.filter(x=>x.niveau===niv)){
-        const nn=String(d.n).padStart(2,"0");
+        const nn=d.code;
         const div=document.createElement("div");div.className="defi-prof";
-        div.innerHTML=`<strong>Défi ${d.n} · ${d.titre}</strong>
-          <button data-f="defi_${nn}" data-type="pdf">Fiche prof (PDF)</button>
-          <button data-f="defi_${nn}_solution" data-type="py">Programme solution</button>
-          <button data-f="defi_${nn}_depart" data-type="py">Programme de départ</button>
-          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="defi.html?d=${d.n}">Page élève</a>`;
+        div.innerHTML=`<strong>Défi ${d.code} · ${d.titre}</strong>
+          <button data-f="${nn}" data-type="pdf">Fiche prof (PDF)</button>
+          <button data-f="${nn}_solution" data-type="py">Programme solution</button>
+          <button data-f="${nn}_depart" data-type="py">Programme de départ</button>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="defi.html?d=${nn}">Page élève</a>`;
         l.appendChild(div);
       }
     }

@@ -1,23 +1,27 @@
 // Fichier généré par construire_site.py : ne pas modifier à la main.
-window.PROF = {"sel": "zfYPb6Zfpq4wWgQ4mIiVkQ==", "iter": 250000};
+window.PROF = {"sel": "6LCCZ+c29UGiZh/s52Eq6w==", "iter": 250000};
 window.NIVEAUX = {
- "5e": {
-  "titre": "5e : une commande, une action",
+ "N1": {
+  "nom": "Niveau 1",
+  "titre": "Niveau 1 : une commande, une action",
   "part": "Le programme de départ contient environ la moitié des blocs. Tu ajoutes les blocs manquants."
  },
- "4e": {
-  "titre": "4e : on répète et on teste",
+ "N2": {
+  "nom": "Niveau 2",
+  "titre": "Niveau 2 : on répète et on teste",
   "part": "Le programme de départ ne contient que le début. Tu ajoutes la plus grande partie des blocs (60 à 70 %). Des idées de blocs t'aident."
  },
- "3e": {
-  "titre": "3e : variables et logique",
+ "N3": {
+  "nom": "Niveau 3",
+  "titre": "Niveau 3 : variables et logique",
   "part": "Tu lis d'abord le programme Python complet et tu écris l'algorithme en français. Ensuite, tu complètes le programme en blocs (60 à 70 % à ajouter)."
  }
 };
 window.DEFIS = [
  {
   "n": 1,
-  "niveau": "5e",
+  "code": "N1D1",
+  "niveau": "N1",
   "titre": "Le muret",
   "duree": "55 min",
   "notion": "Coordonnées, bloc « remplir »",
@@ -153,11 +157,11 @@ window.DEFIS = [
     "Dans le jeu, appuie sur la touche C : la fenêtre Code Builder s'ouvre.",
     "Choisis MakeCode.",
     "Clique sur « Importer », puis sur « Importer une URL ».",
-    "Colle le lien du défi n° 1 donné par ton professeur (Ctrl + V), puis valide. Ton programme « Défi 01 - départ » s'ouvre.",
+    "Colle le lien du défi N1D1 donné par ton professeur (Ctrl + V), puis valide. Ton programme « Défi N1D1 - départ » s'ouvre.",
     "En haut de l'écran, vérifie que l'onglet « Blocs » est choisi (et pas « Python » ni « JavaScript »)."
    ],
-   "secours": "Clique sur « Nouveau projet », appelle-le « Défi 01 - départ », clique sur l'onglet « Python », efface tout et colle le programme defi_01_depart que ton professeur te donne. Reviens ensuite sur l'onglet « Blocs ».",
-   "suite": "touche C, MakeCode, puis ouvre « Défi 01 - départ » dans « Mes projets » (sur le même ordinateur seulement)."
+   "secours": "Clique sur « Nouveau projet », appelle-le « Défi N1D1 - départ », clique sur l'onglet « Python », efface tout et colle le programme N1D1_depart que ton professeur te donne. Reviens ensuite sur l'onglet « Blocs ».",
+   "suite": "touche C, MakeCode, puis ouvre « Défi N1D1 - départ » dans « Mes projets » (sur le même ordinateur seulement)."
   },
   "deja_la": [
    "« lors de la commande de chat » avec le mot muret",
@@ -183,7 +187,8 @@ window.DEFIS = [
  },
  {
   "n": 2,
-  "niveau": "5e",
+  "code": "N1D2",
+  "niveau": "N1",
   "titre": "Le mur et sa porte",
   "duree": "55 min",
   "notion": "Séquence d'instructions",
@@ -319,9 +324,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 1."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N1D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 02 - départ », onglet « Python », efface tout, colle defi_02_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N1D2 - départ », onglet « Python », efface tout, colle N1D2_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": [
@@ -348,7 +353,8 @@ window.DEFIS = [
  },
  {
   "n": 3,
-  "niveau": "5e",
+  "code": "N1D3",
+  "niveau": "N1",
   "titre": "La cabane",
   "duree": "55 min",
   "notion": "Séquence : plein puis creux",
@@ -491,9 +497,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 1."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N1D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 03 - départ », onglet « Python », efface tout, colle defi_03_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N1D3 - départ », onglet « Python », efface tout, colle N1D3_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": [
@@ -520,7 +526,8 @@ window.DEFIS = [
  },
  {
   "n": 4,
-  "niveau": "5e",
+  "code": "N1D4",
+  "niveau": "N1",
   "titre": "Le jardin fleuri",
   "duree": "55 min",
   "notion": "Placer un bloc à une position (x, y, z)",
@@ -676,9 +683,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 1."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N1D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 04 - départ », onglet « Python », efface tout, colle defi_04_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N1D4 - départ », onglet « Python », efface tout, colle N1D4_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": [
@@ -705,7 +712,8 @@ window.DEFIS = [
  },
  {
   "n": 5,
-  "niveau": "5e",
+  "code": "N1D5",
+  "niveau": "N1",
   "titre": "La lampe magique",
   "duree": "55 min",
   "notion": "Événement → actionneur",
@@ -851,9 +859,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 1."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N1D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 05 - départ », onglet « Python », efface tout, colle defi_05_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N1D5 - départ », onglet « Python », efface tout, colle N1D5_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": [
@@ -880,7 +888,8 @@ window.DEFIS = [
  },
  {
   "n": 6,
-  "niveau": "5e",
+  "code": "N1D6",
+  "niveau": "N1",
   "titre": "Projet : la maison éclairée",
   "duree": "1 h 30",
   "notion": "Réinvestissement : construction + événements",
@@ -934,7 +943,7 @@ window.DEFIS = [
    "Place une porte au-dessus du bloc porte, au moins 3 fenêtres et un toit.",
    "Aménage l'intérieur (lit, table, coffre…)."
   ],
-  "prog_but": "« allume » allume les 2 lampes, « eteins » les éteint, et « veilleuse » n'allume que la lampe 1 (la lampe 2 doit être éteinte). Comme au défi 5, on allume une lampe en remplaçant son bloc interrupteur par un bloc de redstone, et on l'éteint en remettant de la pierre.",
+  "prog_but": "« allume » allume les 2 lampes, « eteins » les éteint, et « veilleuse » n'allume que la lampe 1 (la lampe 2 doit être éteinte). Comme au défi N1D5, on allume une lampe en remplaçant son bloc interrupteur par un bloc de redstone, et on l'éteint en remettant de la pierre.",
   "part": "Le programme de départ contient environ la moitié des blocs. Tu ajoutes les blocs manquants.",
   "mots": [
    [
@@ -1098,9 +1107,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 1."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N1D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 06 - départ », onglet « Python », efface tout, colle defi_06_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N1D6 - départ », onglet « Python », efface tout, colle N1D6_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": [
@@ -1130,10 +1139,11 @@ window.DEFIS = [
  },
  {
   "n": 7,
-  "niveau": "4e",
+  "code": "N2D1",
+  "niveau": "N2",
   "titre": "Le portail commandé",
   "duree": "55 min",
-  "notion": "Reprise de 5e : commande → actionneur, avec message",
+  "notion": "Reprise du niveau 1 : commande → actionneur, avec message",
   "situation": "Le château a une porte en fer : impossible de l'ouvrir à la main. Seul ton programme peut l'actionner.",
   "route": [
    "Construis le mur et place la porte en fer.",
@@ -1164,7 +1174,7 @@ window.DEFIS = [
    "Laisse une ouverture au-dessus du bloc porte et place une porte en fer.",
    "Décore avec des créneaux et des torches."
   ],
-  "prog_but": "« ouvre » remplace le bloc porte par un bloc de redstone (la porte s'ouvre) et affiche un message. « ferme » remet le bloc porte (béton rouge) et affiche un message. C'est le principe de la lampe magique de 5e, appliqué à une porte : seule la commande « ouvre » est commencée, tu écris le reste.",
+  "prog_but": "« ouvre » remplace le bloc porte par un bloc de redstone (la porte s'ouvre) et affiche un message. « ferme » remet le bloc porte (béton rouge) et affiche un message. C'est le principe de la lampe magique du niveau 1, appliqué à une porte : seule la commande « ouvre » est commencée, tu écris le reste.",
   "part": "Le programme de départ ne contient que le début. Tu ajoutes la plus grande partie des blocs (60 à 70 %). Des idées de blocs t'aident.",
   "mots": [
    [
@@ -1185,7 +1195,7 @@ window.DEFIS = [
    },
    {
     "t": "p",
-    "texte": "Quel défi de 5e utilisait déjà ce principe (remplacer un bloc par de la redstone) ? ______________"
+    "texte": "Quel défi du niveau 1 utilisait déjà ce principe (remplacer un bloc par de la redstone) ? ______________"
    },
    {
     "t": "p",
@@ -1312,11 +1322,11 @@ window.DEFIS = [
     "Dans le jeu, appuie sur la touche C : la fenêtre Code Builder s'ouvre.",
     "Choisis MakeCode.",
     "Clique sur « Importer », puis sur « Importer une URL ».",
-    "Colle le lien du défi n° 7 donné par ton professeur (Ctrl + V), puis valide. Ton programme « Défi 07 - départ » s'ouvre.",
+    "Colle le lien du défi N2D1 donné par ton professeur (Ctrl + V), puis valide. Ton programme « Défi N2D1 - départ » s'ouvre.",
     "En haut de l'écran, vérifie que l'onglet « Blocs » est choisi (et pas « Python » ni « JavaScript »)."
    ],
-   "secours": "Clique sur « Nouveau projet », appelle-le « Défi 07 - départ », clique sur l'onglet « Python », efface tout et colle le programme defi_07_depart que ton professeur te donne. Reviens ensuite sur l'onglet « Blocs ».",
-   "suite": "touche C, MakeCode, puis ouvre « Défi 07 - départ » dans « Mes projets » (sur le même ordinateur seulement)."
+   "secours": "Clique sur « Nouveau projet », appelle-le « Défi N2D1 - départ », clique sur l'onglet « Python », efface tout et colle le programme N2D1_depart que ton professeur te donne. Reviens ensuite sur l'onglet « Blocs ».",
+   "suite": "touche C, MakeCode, puis ouvre « Défi N2D1 - départ » dans « Mes projets » (sur le même ordinateur seulement)."
   },
   "deja_la": null,
   "a_ajouter": null,
@@ -1345,7 +1355,8 @@ window.DEFIS = [
  },
  {
   "n": 8,
-  "niveau": "4e",
+  "code": "N2D2",
+  "niveau": "N2",
   "titre": "Le chemin lumineux",
   "duree": "55 min",
   "notion": "Événement du joueur + condition",
@@ -1486,9 +1497,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 7."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N2D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 08 - départ », onglet « Python », efface tout, colle defi_08_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N2D2 - départ », onglet « Python », efface tout, colle N2D2_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -1518,7 +1529,8 @@ window.DEFIS = [
  },
  {
   "n": 9,
-  "niveau": "4e",
+  "code": "N2D3",
+  "niveau": "N2",
   "titre": "Le mur sur mesure",
   "duree": "55 min",
   "notion": "Boucle « répéter », paramètre",
@@ -1663,9 +1675,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 7."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N2D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 09 - départ », onglet « Python », efface tout, colle defi_09_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N2D3 - départ », onglet « Python », efface tout, colle N2D3_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -1695,7 +1707,8 @@ window.DEFIS = [
  },
  {
   "n": 10,
-  "niveau": "4e",
+  "code": "N2D4",
+  "niveau": "N2",
   "titre": "La tour",
   "duree": "55 min",
   "notion": "Boucle avec compteur",
@@ -1851,9 +1864,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 7."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N2D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 10 - départ », onglet « Python », efface tout, colle defi_10_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N2D4 - départ », onglet « Python », efface tout, colle N2D4_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -1884,7 +1897,8 @@ window.DEFIS = [
  },
  {
   "n": 11,
-  "niveau": "4e",
+  "code": "N2D5",
+  "niveau": "N2",
   "titre": "Le jardin à porte automatique",
   "duree": "55 min",
   "notion": "Capteur → condition → actionneur",
@@ -2064,9 +2078,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 7."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N2D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 11 - départ », onglet « Python », efface tout, colle defi_11_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N2D5 - départ », onglet « Python », efface tout, colle N2D5_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -2096,7 +2110,8 @@ window.DEFIS = [
  },
  {
   "n": 12,
-  "niveau": "4e",
+  "code": "N2D6",
+  "niveau": "N2",
   "titre": "Projet : l'éclairage automatique",
   "duree": "1 h 30",
   "notion": "Si / sinon avec un capteur (l'heure)",
@@ -2358,9 +2373,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 7."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N2D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 12 - départ », onglet « Python », efface tout, colle defi_12_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N2D6 - départ », onglet « Python », efface tout, colle N2D6_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -2390,7 +2405,8 @@ window.DEFIS = [
  },
  {
   "n": 13,
-  "niveau": "3e",
+  "code": "N3D1",
+  "niveau": "N3",
   "titre": "Le pont mobile",
   "duree": "55 min",
   "notion": "Boucle + séquence temporisée",
@@ -2621,11 +2637,11 @@ window.DEFIS = [
     "Dans le jeu, appuie sur la touche C : la fenêtre Code Builder s'ouvre.",
     "Choisis MakeCode.",
     "Clique sur « Importer », puis sur « Importer une URL ».",
-    "Colle le lien du défi n° 13 donné par ton professeur (Ctrl + V), puis valide. Ton programme « Défi 13 - départ » s'ouvre.",
+    "Colle le lien du défi N3D1 donné par ton professeur (Ctrl + V), puis valide. Ton programme « Défi N3D1 - départ » s'ouvre.",
     "En haut de l'écran, vérifie que l'onglet « Blocs » est choisi (et pas « Python » ni « JavaScript »)."
    ],
-   "secours": "Clique sur « Nouveau projet », appelle-le « Défi 13 - départ », clique sur l'onglet « Python », efface tout et colle le programme defi_13_depart que ton professeur te donne. Reviens ensuite sur l'onglet « Blocs ».",
-   "suite": "touche C, MakeCode, puis ouvre « Défi 13 - départ » dans « Mes projets » (sur le même ordinateur seulement)."
+   "secours": "Clique sur « Nouveau projet », appelle-le « Défi N3D1 - départ », clique sur l'onglet « Python », efface tout et colle le programme N3D1_depart que ton professeur te donne. Reviens ensuite sur l'onglet « Blocs ».",
+   "suite": "touche C, MakeCode, puis ouvre « Défi N3D1 - départ » dans « Mes projets » (sur le même ordinateur seulement)."
   },
   "deja_la": null,
   "a_ajouter": null,
@@ -2654,7 +2670,8 @@ window.DEFIS = [
  },
  {
   "n": 14,
-  "niveau": "3e",
+  "code": "N3D2",
+  "niveau": "N3",
   "titre": "La porte à code",
   "duree": "55 min",
   "notion": "Variable, comparaison",
@@ -2857,9 +2874,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 13."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N3D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 14 - départ », onglet « Python », efface tout, colle defi_14_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N3D2 - départ », onglet « Python », efface tout, colle N3D2_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -2890,7 +2907,8 @@ window.DEFIS = [
  },
  {
   "n": 15,
-  "niveau": "3e",
+  "code": "N3D3",
+  "niveau": "N3",
   "titre": "Le sas à deux clés",
   "duree": "55 min",
   "notion": "Logique ET (OU, NON en bonus)",
@@ -3088,9 +3106,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 13."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N3D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 15 - départ », onglet « Python », efface tout, colle defi_15_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N3D3 - départ », onglet « Python », efface tout, colle N3D3_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -3121,7 +3139,8 @@ window.DEFIS = [
  },
  {
   "n": 16,
-  "niveau": "3e",
+  "code": "N3D4",
+  "niveau": "N3",
   "titre": "L'alarme du coffre-fort",
   "duree": "55 min",
   "notion": "Variable booléenne, boucle + condition",
@@ -3403,9 +3422,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 13."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N3D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 16 - départ », onglet « Python », efface tout, colle defi_16_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N3D4 - départ », onglet « Python », efface tout, colle N3D4_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -3438,7 +3457,8 @@ window.DEFIS = [
  },
  {
   "n": 17,
-  "niveau": "3e",
+  "code": "N3D5",
+  "niveau": "N3",
   "titre": "Le compteur de visiteurs",
   "duree": "55 min",
   "notion": "Variable qui augmente (compteur)",
@@ -3667,9 +3687,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 13."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N3D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 17 - départ », onglet « Python », efface tout, colle defi_17_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N3D5 - départ », onglet « Python », efface tout, colle N3D5_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
@@ -3702,7 +3722,8 @@ window.DEFIS = [
  },
  {
   "n": 18,
-  "niveau": "3e",
+  "code": "N3D6",
+  "niveau": "N3",
   "titre": "Projet : la rue de maisons",
   "duree": "1 h 30",
   "notion": "Fonction avec paramètres",
@@ -3921,9 +3942,9 @@ window.DEFIS = [
   },
   "ouvrir": {
    "etapes": [
-    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi 13."
+    "Rappel : touche C → MakeCode → « Importer » → « Importer une URL » → colle le lien (Ctrl + V) → vérifie que l'onglet « Blocs » est choisi. Les étapes détaillées sont sur la fiche du défi N3D1."
    ],
-   "secours": "« Nouveau projet » nommé « Défi 18 - départ », onglet « Python », efface tout, colle defi_18_depart donné par ton professeur, puis reviens sur « Blocs ».",
+   "secours": "« Nouveau projet » nommé « Défi N3D6 - départ », onglet « Python », efface tout, colle N3D6_depart donné par ton professeur, puis reviens sur « Blocs ».",
    "suite": null
   },
   "deja_la": null,
