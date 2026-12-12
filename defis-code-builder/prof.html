@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Coin professeur</title><link rel="stylesheet" href="css.css"></head>
+<body class="prof">
+<header class="bandeau"><div class="logo"></div><h1><a href="index.html">Défis Minecraft</a></h1><a class="fil" href="../index.html">↩ Portail</a><span class="fil">› Coin professeur</span></header>
+<main>
+<section class="bloc" id="porte">
+<h2>Coin professeur</h2>
+<p>Les corrigés sont chiffrés : ils ne s'ouvrent qu'avec le mot de passe.</p>
+<form id="f"><input type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password"> <button>Entrer</button></form>
+<div id="message" role="status"></div>
+</section>
+<div id="contenu" hidden>
+<section class="bloc"><h2>Documents généraux</h2>
+<div class="defi-prof"><strong>Mode d'emploi (début des fiches profs)</strong><button data-f="guide" data-type="pdf">Ouvrir</button></div>
+<div class="defi-prof"><strong>Toutes les fiches professeur</strong><button data-f="toutes" data-type="pdf">Ouvrir</button></div>
+</section>
+<section class="bloc"><h2>Corrigés par défi</h2><div id="liste"></div><pre class="code" id="code" hidden></pre></section>
+</div>
+</main>
+<script src="data/defis.js"></script>
+<script>
+(function(){
+  const msg=document.getElementById("message");
+  let CLE=null;
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  async function cle(mdp){
+    const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(mdp),"PBKDF2",false,["deriveKey"]);
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(PROF.sel),iterations:PROF.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  }
+  async function dechiffre(nom){
+    const r=await fetch("prof/"+nom+".bin"); if(!r.ok) throw new Error("fichier absent");
+    const b=new Uint8Array(await r.arrayBuffer());
+    return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},CLE,b.slice(12)));
+  }
+  async function entrer(mdp){
+    try{
+      CLE=await cle(mdp);
+      const v=new TextDecoder().decode(await dechiffre("verif"));
+      if(v!=="ok-defis") throw 0;
+      sessionStorage.setItem("prof",mdp);
+      document.getElementById("porte").hidden=true;
+      document.getElementById("contenu").hidden=false;
+      afficher();
+    }catch(e){CLE=null;msg.className="erreur";msg.textContent="Mot de passe incorrect.";}
+  }
+  function afficher(){
+    const l=document.getElementById("liste");
+    for(const niv of ["5e","4e","3e"]){
+      const h=document.createElement("h3");h.textContent=niv;l.appendChild(h);
+      for(const d of DEFIS.filter(x=>x.niveau===niv)){
+        const nn=String(d.n).padStart(2,"0");
+        const div=document.createElement("div");div.className="defi-prof";
+        div.innerHTML=`<strong>Défi ${d.n} · ${d.titre}</strong>
+          <button data-f="defi_${nn}" data-type="pdf">Fiche prof (PDF)</button>
+          <button data-f="defi_${nn}_solution" data-type="py">Programme solution</button>
+          <button data-f="defi_${nn}_depart" data-type="py">Programme de départ</button>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="defi.html?d=${d.n}">Page élève</a>`;
+        l.appendChild(div);
+      }
+    }
+  }
+  document.getElementById("contenu").addEventListener("click",async ev=>{
+    const b=ev.target.closest("button[data-f]"); if(!b) return;
+    try{
+      const o=await dechiffre(b.dataset.f);
+      if(b.dataset.type==="pdf"){
+        const url=URL.createObjectURL(new Blob([o],{type:"application/pdf"}));
+        const w=window.open(url,"_blank");
+        if(!w){const a=document.createElement("a");a.href=url;a.download=b.dataset.f+".pdf";a.click();}
+      }else{
+        const c=document.getElementById("code");c.hidden=false;
+        c.textContent="# "+b.dataset.f+".py\n"+new TextDecoder().decode(o);
+        b.closest(".defi-prof").after(c);
+      }
+    }catch(e){alert("Impossible d'ouvrir ce fichier : "+e.message);}
+  });
+  document.getElementById("f").addEventListener("submit",ev=>{ev.preventDefault();entrer(document.getElementById("mdp").value);});
+  const m=sessionStorage.getItem("prof"); if(m) entrer(m);
+})();
+</script>
+</body></html>

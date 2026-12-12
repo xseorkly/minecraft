@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défis Minecraft : choisis ton niveau</title><link rel="stylesheet" href="css.css"></head>
+<body>
+<header class="bandeau"><div class="logo"></div><h1>Défis Minecraft · Code Builder</h1><a class="fil" href="../index.html">↩ Portail</a></header>
+<main>
+<p>Choisis ton niveau, puis ton défi. Sur la page du défi, tu réponds directement aux questions de ta fiche, puis tu envoies ton travail à ton professeur en PDF.</p>
+<div class="niveaux" id="niveaux"></div>
+</main>
+<footer><a href="prof.html">Coin professeur</a></footer>
+<script src="data/defis.js"></script>
+<script>
+const z=document.getElementById("niveaux");
+for(const k of ["5e","4e","3e"]){
+  const nb=DEFIS.filter(d=>d.niveau===k).length;
+  const a=document.createElement("a");a.className="carte n"+k;a.href="niveau.html?n="+k;
+  a.innerHTML=`<div class="gros">${k.replace("e","<sup>e</sup>")}</div><strong>${NIVEAUX[k].titre.split(":")[1]||""}</strong><p>${nb} défis</p>`;
+  z.appendChild(a);
+}
+</script>
+</body></html>

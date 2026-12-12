@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défis Minecraft</title><link rel="stylesheet" href="css.css"></head>
+<body>
+<header class="bandeau"><div class="logo"></div><h1><a href="index.html">Défis Minecraft</a></h1><a class="fil" href="../index.html">↩ Portail</a><span class="fil" id="fil"></span></header>
+<main id="main"></main>
+<footer><a href="prof.html">Coin professeur</a></footer>
+<script src="data/defis.js"></script>
+<script>
+const n=new URLSearchParams(location.search).get("n");
+const m=document.getElementById("main");
+if(!NIVEAUX[n]){location.href="index.html";}
+else{
+  document.body.className="n"+n;document.title="Défis "+n;
+  document.getElementById("fil").textContent="› "+n;
+  m.innerHTML=`<h2>${NIVEAUX[n].titre}</h2><p class="aide">${NIVEAUX[n].part}</p><ul class="liste" id="l"></ul>`;
+  const l=document.getElementById("l");
+  for(const d of DEFIS.filter(d=>d.niveau===n)){
+    const deja=localStorage.getItem("defi_"+d.n+"_envoye");
+    const li=document.createElement("li");
+    li.innerHTML=`<a href="defi.html?d=${d.n}"><span class="num">${d.n}</span><span><strong>${d.titre}</strong><br><span class="aide">${d.notion} · ${d.duree}</span></span><span class="etat">${deja?"✔ envoyé le "+deja:""}</span></a>`;
+    l.appendChild(li);
+  }
+}
+</script>
+</body></html>

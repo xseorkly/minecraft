@@ -1,0 +1,3 @@
+Déposez ici les mondes élèves exportés depuis Minecraft Education, nommés exactement :
+defi_01.mcworld, defi_02.mcworld, ... defi_18.mcworld
+Le bouton « Télécharger le monde du défi » apparaît tout seul sur la page du défi dès que le fichier est là.
