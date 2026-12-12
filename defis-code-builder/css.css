@@ -75,3 +75,4 @@ input.lettre{width:3em;text-align:center;text-transform:uppercase}
 pre.code{background:#1e1e1e;color:#e6e6e6;padding:12px;border-radius:8px;overflow:auto;font-size:.9rem;white-space:pre}
 footer{text-align:center;font-size:.85rem;color:#777;padding:20px}
 footer a{color:#777}
+.encadre{background:#fff8e1;border:2px solid #ffb300;border-radius:8px;padding:12px 16px;margin:12px 0}.encadre ul{margin:.4em 0 .6em}

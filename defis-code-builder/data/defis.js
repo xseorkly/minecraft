@@ -1,5 +1,5 @@
 // Fichier généré par construire_site.py : ne pas modifier à la main.
-window.PROF = {"sel": "1AcG3KBn6HUYN4THI5hvxA==", "iter": 250000};
+window.PROF = {"sel": "R/nLwfjJ9P965u1yFQ2K6Q==", "iter": 250000};
 window.NIVEAUX = {
  "N1": {
   "nom": "Niveau 1",
@@ -62,6 +62,17 @@ window.DEFIS = [
     "un morceau de bloc qui donne une position dans le monde."
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre « monde (x, y, z) » : une adresse fixe dans le monde",
+   "lignes": [
+    "Chaque case du monde a une adresse de 3 nombres, toujours dans l'ordre x, y, z.",
+    "x : vers l'est (x augmente) ou vers l'ouest (x diminue). y : la hauteur (le sol de ta parcelle est à y = 9, juste au-dessus c'est y = 10). z : vers le sud (z augmente) ou vers le nord (z diminue).",
+    "Pour trouver l'adresse d'une case, va dessus et lis la position affichée en haut de l'écran. Attention : debout sur un bloc, l'écran donne le y de tes pieds ; le bloc sous toi a un y de 1 de moins.",
+    "« monde (2, 11, 8) » désigne toujours la même case, où que soit le joueur : c'est une position absolue.",
+    "Pour monter d'une rangée, on ne change que le y : (2, 11, 8) puis (2, 12, 8)."
+   ],
+   "img": null
+  },
   "python": null,
   "depart_img": "img/defi_01_depart.png",
   "decouvre": [
@@ -234,6 +245,7 @@ window.DEFIS = [
     "des blocs exécutés l'un après l'autre, de haut en bas."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_02_depart.png",
   "decouvre": [
@@ -395,6 +407,7 @@ window.DEFIS = [
     "un bloc plein est rempli partout ; un bâtiment creux n'a que des murs, un sol et un toit."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_03_depart.png",
   "decouvre": [
@@ -571,6 +584,7 @@ window.DEFIS = [
     "pose beaucoup de blocs d'un coin à l'autre."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_04_depart.png",
   "decouvre": [
@@ -768,6 +782,7 @@ window.DEFIS = [
     "un mot tapé après la touche T, sans le signe / et sans accent."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_05_depart.png",
   "decouvre": [
@@ -951,6 +966,7 @@ window.DEFIS = [
     "un essai prévu à l'avance : on écrit ce qu'on attend, puis on compare avec ce qu'on observe."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_06_depart.png",
   "decouvre": [
@@ -1186,6 +1202,7 @@ window.DEFIS = [
     "affiche un message dans le chat."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_07_depart.png",
   "decouvre": [
@@ -1396,6 +1413,17 @@ window.DEFIS = [
     "une position relative : juste sous les pieds du joueur."
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre « ~0 ~-1 ~0 » : une position par rapport au joueur",
+   "lignes": [
+    "Le signe ~ (tilde) veut dire « à partir de l'endroit où se trouve le joueur ». Ce n'est pas une adresse fixe dans le monde, c'est un déplacement à partir du joueur.",
+    "Les 3 nombres se lisent toujours dans l'ordre x, y, z : ~0 en x = pas de décalage vers l'est ou l'ouest ; ~-1 en y = un bloc plus bas ; ~0 en z = pas de décalage vers le nord ou le sud.",
+    "Donc ~0 ~-1 ~0 = le bloc juste sous les pieds du joueur, où qu'il soit. Quand il avance, cette position avance avec lui : c'est pour ça que la lumière suit ses pas.",
+    "Attention : ~0 ~0 ~0 est la case de ses jambes (le bloc apparaîtrait dans le joueur) et ~0 ~1 ~0 celle de sa tête.",
+    "À comparer avec monde (27, 9, 31) : une position absolue, toujours la même case, même si le joueur bouge."
+   ],
+   "img": "img/schema_relatif.png"
+  },
   "python": null,
   "depart_img": "img/defi_08_depart.png",
   "decouvre": [
@@ -1570,6 +1598,16 @@ window.DEFIS = [
     "le compteur de la boucle : il vaut 0 au 1er tour, puis 1, 2, 3…"
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre « mur 5 » et la boucle « pour i de 0 à num1 »",
+   "lignes": [
+    "Quand tu tapes « mur 5 », le nombre 5 est rangé dans num1. Avec « mur 8 », num1 vaut 8 : le même programme sert pour toutes les longueurs.",
+    "La boucle répète ses blocs num1 fois. À chaque tour, i prend la valeur suivante : 0, puis 1, puis 2… jusqu'à num1 - 1 (i commence à 0, pas à 1).",
+    "Dans le bloc « remplir », x = 42 + i : au tour i = 0, la colonne est en x = 42 ; au tour i = 1, en x = 43 ; au tour i = 4, en x = 46. Chaque tour pose une colonne un bloc plus loin.",
+    "Astuce : fais un tableau « tour, i, x » pour vérifier où tombe la dernière colonne."
+   ],
+   "img": null
+  },
   "python": null,
   "depart_img": "img/defi_09_depart.png",
   "decouvre": [
@@ -1748,6 +1786,7 @@ window.DEFIS = [
     "une case mémoire qui garde la hauteur calculée à chaque tour."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_10_depart.png",
   "decouvre": [
@@ -1953,6 +1992,17 @@ window.DEFIS = [
     "plus grand ou égal ; plus petit ou égal."
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre « toujours », la pause et le « et »",
+   "lignes": [
+    "Le bloc « toujours » répète ses blocs sans jamais s'arrêter, dès que le programme est lancé : il n'y a pas de commande à taper.",
+    "À chaque tour, il relit la position du joueur (x et z), puis il teste la condition. C'est comme un capteur qui regarde sans cesse.",
+    "La pause (200 ms = 0,2 seconde) laisse respirer le jeu entre deux tours ; sans elle, le programme peut ralentir Minecraft.",
+    "« et » : la condition entière est vraie seulement si TOUTES les parties sont vraies. x = 87 et z ≥ 28 et z ≤ 30 veut dire : sur la bonne ligne ET dans la zone devant la porte.",
+    "≥ se lit « plus grand ou égal », ≤ se lit « plus petit ou égal » : z entre 28 et 30, bornes comprises."
+   ],
+   "img": null
+  },
   "python": null,
   "depart_img": "img/defi_11_depart.png",
   "decouvre": [
@@ -2176,6 +2226,7 @@ window.DEFIS = [
     "ce qui donne une information au programme : ici l'heure."
    ]
   ],
+  "encadre": null,
   "python": null,
   "depart_img": "img/defi_12_depart.png",
   "decouvre": [
@@ -2450,6 +2501,7 @@ window.DEFIS = [
     "on définit ce que fait une commande, puis on la relie au mot tapé."
    ]
   ],
+  "encadre": null,
   "python": "def on_chat_pont():\n    for i in range(4):\n        blocks.fill(PLANKS_OAK, world(6 + i, 9, 58), world(6 + i, 9, 60), FillOperation.REPLACE)\n        loops.pause(500)\n    player.say(\"Pont baissé\")\nplayer.on_chat(\"pont\", on_chat_pont)\n\ndef on_chat_leve():\n    for i in range(4):\n        blocks.fill(AIR, world(9 - i, 9, 58), world(9 - i, 9, 60), FillOperation.REPLACE)\n        loops.pause(500)\n    player.say(\"Pont levé\")\nplayer.on_chat(\"leve\", on_chat_leve)\n",
   "depart_img": "img/defi_13_depart.png",
   "decouvre": [
@@ -2719,6 +2771,16 @@ window.DEFIS = [
     "si / sinon."
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre une variable",
+   "lignes": [
+    "Une variable, c'est une boîte qui porte un nom et qui garde une valeur. Ici, la boîte code_secret contient 1234.",
+    "« code_secret = 1234 » RANGE 1234 dans la boîte (un seul =). « num1 == code_secret » COMPARE les deux valeurs (deux =) : la réponse est vrai ou faux.",
+    "Si le code change, on modifie seulement la boîte au début du programme : tous les blocs qui l'utilisent suivent.",
+    "Quand tu tapes « code 1234 », 1234 est rangé dans num1, puis comparé avec la boîte code_secret."
+   ],
+   "img": null
+  },
   "python": "code_secret = 1234\n\ndef on_chat_code(num1):\n    if num1 == code_secret:\n        player.say(\"Code bon : entrée autorisée\")\n        blocks.place(REDSTONE_BLOCK, world(27, 9, 56))\n        loops.pause(3000)\n        blocks.place(RED_CONCRETE, world(27, 9, 56))\n    else:\n        player.say(\"Code faux !\")\nplayer.on_chat(\"code\", on_chat_code)\n",
   "depart_img": "img/defi_14_depart.png",
   "decouvre": [
@@ -2963,6 +3025,16 @@ window.DEFIS = [
     "et / ou / non."
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre « tester un bloc », le ET et le OU",
+   "lignes": [
+    "« tester si un bloc de diamant est en (x, y, z) » ne pose rien : il regarde la case et répond vrai ou faux.",
+    "La réponse est rangée dans une variable : cle1 vaut vrai si la 1re clé est posée, cle2 si la 2e l'est.",
+    "cle1 ET cle2 est vrai seulement si les DEUX clés sont posées. cle1 OU cle2 est vrai dès qu'UNE clé (ou les deux) est posée.",
+    "Pour vérifier, remplis le tableau : faux/faux, vrai/faux, faux/vrai, vrai/vrai, et regarde ce que donnent ET et OU."
+   ],
+   "img": null
+  },
   "python": "def on_forever():\n    cle1 = blocks.test_for_block(DIAMOND_BLOCK, world(45, 10, 58))\n    cle2 = blocks.test_for_block(DIAMOND_BLOCK, world(49, 10, 58))\n    if cle1 and cle2:\n        blocks.place(REDSTONE_BLOCK, world(47, 9, 60))\n    else:\n        blocks.place(RED_CONCRETE, world(47, 9, 60))\n    loops.pause(500)\nloops.forever(on_forever)\n",
   "depart_img": "img/defi_15_depart.png",
   "decouvre": [
@@ -3214,6 +3286,7 @@ window.DEFIS = [
     "non : inverse vrai et faux."
    ]
   ],
+  "encadre": null,
   "python": "alarme = False\n\ndef on_forever():\n    global alarme\n    x = player.position().get_value(Axis.X)\n    z = player.position().get_value(Axis.Z)\n    if x == 67 and z == 58 and not alarme:\n        alarme = True\n        player.say(\"Intrusion !\")\n    if alarme:\n        blocks.place(REDSTONE_BLOCK, world(65, 9, 61))\n        blocks.place(REDSTONE_BLOCK, world(69, 9, 61))\n        loops.pause(300)\n        blocks.place(STONE, world(65, 9, 61))\n        blocks.place(STONE, world(69, 9, 61))\n        loops.pause(300)\n    else:\n        loops.pause(200)\nloops.forever(on_forever)\n\ndef on_chat_reset():\n    global alarme\n    alarme = False\n    player.say(\"Alarme coupée\")\nplayer.on_chat(\"reset\", on_chat_reset)\n",
   "depart_img": "img/defi_16_depart.png",
   "decouvre": [
@@ -3502,6 +3575,7 @@ window.DEFIS = [
     "transforme un nombre en texte pour l'afficher."
    ]
   ],
+  "encadre": null,
   "python": "visiteurs = 0\ndeja_compte = False\n\ndef on_forever():\n    global visiteurs, deja_compte\n    x = player.position().get_value(Axis.X)\n    z = player.position().get_value(Axis.Z)\n    sur_capteur = x == 87 and z == 58\n    if sur_capteur and not deja_compte:\n        visiteurs += 1\n        deja_compte = True\n        player.say(\"Visiteurs : \" + str(visiteurs))\n    if not sur_capteur:\n        deja_compte = False\n    loops.pause(100)\nloops.forever(on_forever)\n\ndef on_chat_zero():\n    global visiteurs\n    visiteurs = 0\n    player.say(\"Compteur remis à zéro\")\nplayer.on_chat(\"zero\", on_chat_zero)\n",
   "depart_img": "img/defi_17_depart.png",
   "decouvre": [
@@ -3778,6 +3852,16 @@ window.DEFIS = [
     "maison(101, 53) : on exécute la fonction avec ces valeurs."
    ]
   ],
+  "encadre": {
+   "titre": "Comprendre une fonction et ses paramètres",
+   "lignes": [
+    "Une fonction, c'est une recette qu'on écrit une seule fois et à laquelle on donne un nom : ici « maison ».",
+    "Les paramètres x et z sont les cases vides de la recette : ils disent OÙ construire. Dans la recette, tout est calculé à partir de x et z (le coin opposé est en x + 4, z + 4 ; la porte en x + 2).",
+    "Un appel, c'est utiliser la recette avec des nombres : « maison(101, 53) » construit une maison dont le coin est en x = 101, z = 53.",
+    "4 appels avec 4 coins différents donnent 4 maisons. Pour corriger toutes les maisons, on corrige la recette une seule fois."
+   ],
+   "img": null
+  },
   "python": "def maison(x, z):\n    blocks.fill(PLANKS_OAK, world(x, 10, z), world(x + 4, 13, z + 4), FillOperation.HOLLOW)\n    blocks.fill(AIR, world(x + 2, 11, z), world(x + 2, 12, z), FillOperation.REPLACE)\n    blocks.place(GLASS, world(x, 12, z + 2))\n    blocks.place(GLASS, world(x + 4, 12, z + 2))\n\ndef on_chat_rue():\n    maison(101, 53)\n    maison(109, 53)\n    maison(101, 61)\n    maison(109, 61)\nplayer.on_chat(\"rue\", on_chat_rue)\n",
   "depart_img": "img/defi_18_depart.png",
   "decouvre": [

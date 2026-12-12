@@ -120,6 +120,7 @@
 
   add(`<section class="bloc"><h2>2. Je programme</h2><p>${esc(D.prog_but)}</p><p><em>${esc(D.part)}</em></p>
     <div class="algo"><strong>Mots utiles</strong>${D.mots.map(m => `<div><b>${esc(m[0])}</b> : ${esc(m[1])}</div>`).join("")}</div>
+    ${D.encadre ? `<div class="encadre"><strong>${esc(D.encadre.titre)}</strong><ul>${D.encadre.lignes.map(l => `<li>${esc(l)}</li>`).join("")}</ul>${D.encadre.img ? `<img class="blocs" src="${D.encadre.img}" alt="Schéma de la position relative">` : ""}</div>` : ""}
     <p><strong>Sur cette page d'abord :</strong> fais les parties ${D.niveau === "N3" ? "a) à f)" : "a) à e)"} avant d'ouvrir Code Builder.</p>`);
   PDF.push({ h2: "2. Je programme" });
 
