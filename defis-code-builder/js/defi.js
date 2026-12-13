@@ -204,6 +204,23 @@
   PDF.push({ h2: "Je vérifie" });
   D.criteres.forEach((c, i) => PDF.push({ coche: [c, "v" + i] }));
 
+  add(`<section class="bloc"><h2>Je sauvegarde mon travail dans Minecraft</h2>
+    <p>Ton travail est en deux morceaux : <strong>ton programme</strong> (dans Code Builder) et <strong>ton monde</strong> (ce que tu as construit). Le monde ne contient pas le programme : sauvegarde les deux.</p>
+    <h3>Mon programme</h3>
+    <ol>
+      <li>Dans Code Builder, en bas, écris le nom de ton projet : <code>${D.code}_Prénom_Nom</code>. MakeCode l'enregistre tout seul sur cet ordinateur.</li>
+      <li>Pour l'emporter, clique sur la disquette 💾 à côté du nom : un fichier <code>.mkcd</code> est téléchargé.</li>
+      <li>Pour le retrouver plus tard : Code Builder, MakeCode, <em>Importer</em>, puis <em>Importer un fichier</em> et choisis ton fichier.</li>
+    </ol>
+    <h3>Mon monde</h3>
+    <ol>
+      <li>Dans le jeu, appuie sur Échap, puis va dans <em>Paramètres</em>.</li>
+      <li>Dans les réglages du monde, descends tout en bas et clique sur <em>Exporter le monde</em>.</li>
+      <li>Enregistre le fichier sous le nom <code>${D.code}_Prénom_Nom.mcworld</code>, là où ton professeur te le demande (ton dossier, ta clé USB ou l'ENT).</li>
+      <li>Pour reprendre ton travail : double-clique sur ce fichier, Minecraft Education l'ajoute à ta liste de mondes.</li>
+    </ol>
+    <p class="aide">Pour repartir de zéro, télécharge à nouveau le monde du défi en haut de la page.</p></section>`);
+
   add(`<section class="bloc envoi"><h2>J'envoie mon travail</h2>
     <div class="identite">
       <label>Nom ${`<input type="text" id="nom" value="${esc(ID.nom || "")}" autocomplete="family-name">`}</label>

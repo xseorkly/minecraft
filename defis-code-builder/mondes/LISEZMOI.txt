@@ -1,3 +1,3 @@
-Déposez ici les mondes élèves exportés depuis Minecraft Education, nommés exactement :
-N1D1.mcworld ... N1D6.mcworld, N2D1.mcworld ... N2D6.mcworld, N3D1.mcworld ... N3D6.mcworld
-Le bouton « Télécharger le monde du défi » apparaît tout seul sur la page du défi dès que le fichier est là.
+Mondes élèves NxDy.mcworld, copiés par construire_site.py depuis defis-minecraft/mcworld/eleves/
+(fabriqués sans le jeu par defis-minecraft/mcworld/outil/generer_mcworld.py).
+Les mondes corrigés sont chiffrés dans prof/NxDy_monde.bin (coin professeur).

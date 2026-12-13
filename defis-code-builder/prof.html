@@ -14,6 +14,12 @@
 <section class="bloc"><h2>Documents généraux</h2>
 <div class="defi-prof"><strong>Mode d'emploi (début des fiches profs)</strong><button data-f="guide" data-type="pdf">Ouvrir</button></div>
 <div class="defi-prof"><strong>Toutes les fiches professeur</strong><button data-f="toutes" data-type="pdf">Ouvrir</button></div>
+<div class="defi-prof"><strong>Toutes les fiches élève</strong><button data-f="toutes_eleves" data-type="pdf">Ouvrir</button></div>
+<div class="defi-prof"><strong>Les 36 mondes (18 élève + 18 corrigés)</strong><button data-f="mondes_zip" data-type="fichier" data-nom="Mondes_defis.zip">⬇ Zip</button></div>
+<div class="defi-prof"><strong>Tous les programmes Python (départ + solution)</strong><button data-f="programmes_zip" data-type="fichier" data-nom="Programmes_defis.zip">⬇ Zip</button></div>
+<div class="defi-prof"><strong>Programme Code Builder qui construit les mondes en jeu (« eleve N » / « corrige N »)</strong><button data-f="mondes_par_defi" data-type="py">Voir</button><button data-f="mondes_par_defi" data-type="fichier" data-nom="mondes_par_defi.py">⬇ .py</button></div>
+<div class="defi-prof"><strong>Outil qui fabrique les .mcworld sans le jeu (Python 3)</strong><button data-f="outil_zip" data-type="fichier" data-nom="outil_mcworld.zip">⬇ Zip</button></div>
+<p class="aide">Les mondes se téléchargent défi par défi ci-dessous. Double-clique sur un fichier .mcworld pour l'ouvrir dans Minecraft Education. Le monde corrigé contient la construction terminée, sans programme : le programme solution se colle dans Code Builder.</p>
 </section>
 <section class="bloc"><h2>Corrigés par défi</h2><div id="liste"></div><pre class="code" id="code" hidden></pre></section>
 </div>
@@ -53,8 +59,13 @@
         const div=document.createElement("div");div.className="defi-prof";
         div.innerHTML=`<strong>Défi ${d.code} · ${d.titre}</strong>
           <button data-f="${nn}" data-type="pdf">Fiche prof (PDF)</button>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="fiches/${nn}.pdf" target="_blank">Fiche élève (PDF)</a>
           <button data-f="${nn}_solution" data-type="py">Programme solution</button>
+          <button data-f="${nn}_solution" data-type="fichier" data-nom="${nn}_solution.py">⬇ solution.py</button>
           <button data-f="${nn}_depart" data-type="py">Programme de départ</button>
+          <button data-f="${nn}_depart" data-type="fichier" data-nom="${nn}_depart.py">⬇ depart.py</button>
+          <button data-f="${nn}_monde" data-type="mcworld">🌍 Monde corrigé</button>
+          <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="mondes/${nn}.mcworld" download="${nn}_eleve.mcworld">🌍 Monde élève</a>
           <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="defi.html?d=${nn}">Page élève</a>`;
         l.appendChild(div);
       }
@@ -64,7 +75,11 @@
     const b=ev.target.closest("button[data-f]"); if(!b) return;
     try{
       const o=await dechiffre(b.dataset.f);
-      if(b.dataset.type==="pdf"){
+      if(b.dataset.type==="mcworld"||b.dataset.type==="fichier"){
+        const url=URL.createObjectURL(new Blob([o],{type:"application/octet-stream"}));
+        const a=document.createElement("a");a.href=url;a.download=b.dataset.nom||b.dataset.f.replace("_monde","")+"_corrige.mcworld";
+        document.body.appendChild(a);a.click();a.remove();
+      }else if(b.dataset.type==="pdf"){
         const url=URL.createObjectURL(new Blob([o],{type:"application/pdf"}));
         const w=window.open(url,"_blank");
         if(!w){const a=document.createElement("a");a.href=url;a.download=b.dataset.f+".pdf";a.click();}
