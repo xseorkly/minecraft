@@ -233,6 +233,9 @@
     <p><button type="button" class="secondaire" id="ajouter">➕ Ajouter un coéquipier</button></p>
     <p><button type="button" id="envoyer">📨 Générer le PDF et l'envoyer au professeur</button>
        <button type="button" class="secondaire" id="telecharger">⬇ Télécharger seulement mon PDF</button></p>
+    <h3>Je dépose mon monde</h3>
+    <p>Exporte d'abord ton monde (voir « Je sauvegarde mon travail dans Minecraft »), puis choisis le fichier <code>.mcworld</code> et dépose-le. Ton équipe ci-dessus est enregistrée avec.</p>
+    <p><input type="file" id="fichierMonde" accept=".mcworld"> <button type="button" class="secondaire" id="deposerMonde">🌍 Déposer mon monde</button></p>
     <div id="message" role="status"></div></section>`);
 
   main.innerHTML = html;
@@ -463,41 +466,79 @@
       court: membres.map(m => `${m.nom.toUpperCase()} ${m.prenom}`).join(", ") + " · " + [...new Set(membres.map(m => m.classe))].join(", ")
     };
   }
-  const nomFichier = ident => `${NN}_${sansAccents(ident.classe)}_` +
-    ident.membres.map(m => sansAccents(m.nom.toUpperCase()) + "-" + sansAccents(m.prenom)).join("_") + ".pdf";
+  // Nom de fichier calibré : NxDy_Classe_Nom1-Nom2_fiche_AAAA-MM-JJ_HHMM.ext (comme le script Google)
+  const propre = x => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "").slice(0, 40).replace(/(^|-)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  function nomFichier(ident, type) {
+    const h = new Date(), p2 = x => String(x).padStart(2, "0");
+    const horo = `${h.getFullYear()}-${p2(h.getMonth() + 1)}-${p2(h.getDate())}_${p2(h.getHours())}${p2(h.getMinutes())}`;
+    return [NN, propre(ident.classe) || "Sans-classe", ident.membres.map(m => propre(m.nom)).join("-"), type || "fiche", horo].join("_")
+      + (type === "monde" ? ".mcworld" : ".pdf");
+  }
 
   document.getElementById("telecharger").addEventListener("click", async () => {
     const ident = identite(); if (!ident) return;
     dire("Fabrication du PDF…");
     const doc = await fabriquerPDF(ident);
-    doc.save(nomFichier(ident));
+    doc.save(nomFichier(ident, "fiche"));
     dire("Ton PDF est téléchargé. Pense à l'envoyer à ton professeur.", "ok");
   });
 
-  const bEnv = document.getElementById("envoyer");
   const C = window.CONFIG || {};
-  if (!C.URL_ENVOI) bEnv.title = "L'envoi n'est pas encore réglé par le professeur";
+  /** Envoie un fichier (base64) au script Google du professeur. */
+  async function deposer(ident, type, data) {
+    const rep = await fetch(C.URL_ENVOI, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "depot", cle: C.CLE, type, defi: D.code, niveau: NIV, classe: ident.classe,
+        nom: ident.nom, prenom: ident.prenom, membres: ident.membres, data })
+    });
+    const r = await rep.json();
+    if (!r.ok) throw new Error(r.erreur || "refusé");
+    return r.nom || nomFichier(ident, type);
+  }
+  const pasActif = "L'envoi direct n'est pas encore activé par ton professeur.";
+
+  const bEnv = document.getElementById("envoyer");
   bEnv.addEventListener("click", async () => {
     const ident = identite(); if (!ident) return;
-    if (!C.URL_ENVOI) { dire("L'envoi direct n'est pas encore activé par ton professeur. Utilise « Télécharger seulement mon PDF ».", "erreur"); return; }
+    if (!C.URL_ENVOI) { dire(pasActif + " Utilise « Télécharger seulement mon PDF ».", "erreur"); return; }
     bEnv.disabled = true;
     dire("Fabrication du PDF…");
     try {
       const doc = await fabriquerPDF(ident);
-      const b64 = doc.output("datauristring").split(",")[1];
       dire("Envoi au professeur…");
-      const rep = await fetch(C.URL_ENVOI, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ cle: C.CLE, defi: D.code, niveau: NIV, classe: ident.classe, nom: ident.nom, prenom: ident.prenom, membres: ident.membres, fichier: nomFichier(ident), pdf: b64 })
-      });
-      const r = await rep.json();
-      if (!r.ok) throw new Error(r.erreur || "refusé");
-      const quand = new Date().toLocaleDateString("fr-FR");
-      localStorage.setItem(CLE_REP + "_envoye", quand);
-      dire("✔ C'est envoyé ! Ton professeur a reçu ton travail (" + nomFichier(ident) + ").", "ok");
+      const nom = await deposer(ident, "fiche", doc.output("datauristring").split(",")[1]);
+      localStorage.setItem(CLE_REP + "_envoye", new Date().toLocaleDateString("fr-FR"));
+      dire("✔ C'est envoyé ! Ton professeur a reçu ta fiche (" + nom + ").", "ok");
     } catch (e) {
       dire("L'envoi n'a pas marché (" + e.message + "). Réessaie, ou télécharge ton PDF et donne-le à ton professeur.", "erreur");
     } finally { bEnv.disabled = false; }
+  });
+
+  // Dépôt du monde exporté (.mcworld)
+  const bMonde = document.getElementById("deposerMonde"), choixMonde = document.getElementById("fichierMonde");
+  bMonde.addEventListener("click", async () => {
+    const ident = identite(); if (!ident) return;
+    const f = choixMonde.files[0];
+    if (!f) { dire("Choisis d'abord le fichier de ton monde (.mcworld).", "erreur"); choixMonde.focus(); return; }
+    if (!/\.mcworld$/i.test(f.name)) { dire("Ce fichier n'est pas un monde : il doit finir par .mcworld.", "erreur"); return; }
+    if (f.size > 40 * 1024 * 1024) { dire("Ton monde est trop gros (40 Mo maximum). Demande à ton professeur.", "erreur"); return; }
+    if (!C.URL_ENVOI) { dire(pasActif + " Donne ton fichier .mcworld à ton professeur.", "erreur"); return; }
+    bMonde.disabled = true;
+    dire("Envoi du monde… (cela peut prendre une minute)");
+    try {
+      const data = await new Promise((ok, ko) => {
+        const lr = new FileReader();
+        lr.onload = () => ok(String(lr.result).split(",")[1]);
+        lr.onerror = () => ko(new Error("lecture du fichier impossible"));
+        lr.readAsDataURL(f);
+      });
+      const nom = await deposer(ident, "monde", data);
+      dire("✔ Ton monde est déposé chez ton professeur (" + nom + ").", "ok");
+      choixMonde.value = "";
+    } catch (e) {
+      dire("Le dépôt du monde n'a pas marché (" + e.message + "). Réessaie, ou donne ton fichier à ton professeur.", "erreur");
+    } finally { bMonde.disabled = false; }
   });
 })();

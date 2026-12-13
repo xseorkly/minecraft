@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Administration des travaux</title><link rel="stylesheet" href="css.css">
+<style>
+main{max-width:1250px}
+.filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.filtres label{display:flex;flex-direction:column;font-weight:600;font-size:.9rem}
+table.travaux th{cursor:pointer;white-space:nowrap;user-select:none}
+table.travaux th.tri::after{content:" ▲"}table.travaux th.tri.desc::after{content:" ▼"}
+table.travaux td{font-size:.92rem}
+table.travaux select,table.travaux input[type=text]{font-size:.88rem;padding:3px 5px}
+.s-valide{background:#e8f5e9}.s-revoir{background:#fff3e0}.s-vu{background:#e3f2fd}
+.croise td,.croise th{text-align:center;font-size:.85rem;padding:4px}
+.croise td.nom{text-align:left;white-space:nowrap}
+.croise td.ok{background:#e8f5e9}
+.onglets button{margin-right:6px}
+.onglets button.actif{outline:3px solid #ffb400}
+.compte{font-weight:600;margin:6px 0}
+</style></head>
+<body class="prof">
+<header class="bandeau"><div class="logo"></div><h1><a href="index.html">Défis Minecraft</a></h1><a class="fil" href="prof.html">↩ Coin professeur</a><span class="fil">› Administration des travaux</span></header>
+<main>
+<section class="bloc" id="porte">
+<h2>Administration des travaux</h2>
+<p>Les fiches et les mondes envoyés par les élèves sont rangés dans votre Google Drive. Cette page lit le registre.</p>
+<form id="f"><input type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password"> <button>Entrer</button></form>
+<div id="message" role="status"></div>
+</section>
+<div id="contenu" hidden>
+<section class="bloc">
+<div class="onglets"><button type="button" data-vue="liste" class="actif">📋 Liste des travaux</button><button type="button" data-vue="croise">🧮 Qui a rendu quoi (élève × défi)</button><button type="button" class="secondaire" id="rafraichir">↻ Actualiser</button></div>
+<div class="filtres" style="margin-top:12px">
+<label>Classe<select id="fClasse"><option value="">Toutes</option></select></label>
+<label>Défi<select id="fDefi"><option value="">Tous</option></select></label>
+<label>Type<select id="fType"><option value="">Fiches et mondes</option><option value="fiche">Fiches</option><option value="monde">Mondes</option></select></label>
+<label>Statut<select id="fStatut"><option value="">Tous</option><option value="-">À traiter</option><option>vu</option><option>à revoir</option><option>validé</option></select></label>
+<label>Du<input type="date" id="fDu"></label>
+<label>Au<input type="date" id="fAu"></label>
+<label>Élève<input type="text" id="fNom" placeholder="nom ou prénom"></label>
+</div>
+</section>
+<section class="bloc" id="vueListe">
+<div class="compte" id="compte"></div>
+<p><button type="button" id="zip">⬇ Télécharger la sélection (.zip)</button> <span class="aide" id="zipInfo"></span></p>
+<div style="overflow:auto"><table class="travaux"><thead><tr>
+<th data-c="sel" style="cursor:default"><input type="checkbox" id="tout" title="Tout cocher"></th>
+<th data-c="date">Date</th><th data-c="classe">Classe</th><th data-c="defi">Défi</th><th data-c="eleves">Élèves</th><th data-c="type">Type</th><th data-c="fichier">Fichier</th><th data-c="statut">Statut</th><th data-c="note">Note</th>
+</tr></thead><tbody id="lignes"></tbody></table></div>
+</section>
+<section class="bloc" id="vueCroise" hidden>
+<p class="aide">✔ = fiche rendue, 🌍 = monde déposé. Les filtres Classe, Type, Statut, Du/Au et Élève s'appliquent. Cliquez sur une case pour voir les envois.</p>
+<div style="overflow:auto"><table class="croise" id="croise"></table></div>
+</section>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="data/defis.js"></script>
+<script>
+(function(){
+  const C=window.CONFIG||{}, msg=document.getElementById("message");
+  let MDP="", L=[], tri={c:"date",desc:true}, vue="liste";
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const $=id=>document.getElementById(id);
+  async function appel(corps){
+    const r=await fetch(C.URL_ENVOI,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({mdp:MDP},corps))});
+    const j=await r.json(); if(!j.ok) throw new Error(j.erreur||"refusé"); return j;
+  }
+  async function charger(){
+    const j=await appel({action:"liste"}); L=j.lignes||[];
+    const classes=[...new Set(L.map(l=>l.classe))].sort();
+    const fc=$("fClasse"), garde=fc.value;
+    fc.innerHTML='<option value="">Toutes</option>'+classes.map(c=>`<option>${esc(c)}</option>`).join(""); fc.value=garde;
+    afficher();
+  }
+  async function entrer(m){
+    if(!C.URL_ENVOI){msg.className="erreur";msg.textContent="L'adresse du script Google n'est pas encore réglée dans config.js.";return;}
+    MDP=m; msg.className="";msg.textContent="Lecture du registre…";
+    try{ await charger(); sessionStorage.setItem("prof",m); $("porte").hidden=true; $("contenu").hidden=false; }
+    catch(e){ msg.className="erreur"; msg.textContent=/mot de passe/.test(e.message)?"Mot de passe incorrect.":"Impossible de lire le registre ("+e.message+")."; }
+  }
+  $("fDefi").innerHTML='<option value="">Tous</option>'+DEFIS.map(d=>`<option>${d.code}</option>`).join("");
+  const jour=iso=>iso.slice(0,10);
+  const fmt=iso=>{const d=new Date(iso);return isNaN(d)?iso:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});};
+  function filtrees(sansDefi){
+    const c=$("fClasse").value,d=$("fDefi").value,t=$("fType").value,s=$("fStatut").value,du=$("fDu").value,au=$("fAu").value,n=$("fNom").value.trim().toLowerCase();
+    return L.filter(l=>(!c||l.classe===c)&&(sansDefi||!d||l.defi===d)&&(!t||l.type===t)&&(!s||(s==="-"?!l.statut:l.statut===s))
+      &&(!du||jour(l.date)>=du)&&(!au||jour(l.date)<=au)&&(!n||l.eleves.toLowerCase().includes(n)));
+  }
+  const classeStatut=s=>s==="validé"?"s-valide":s==="à revoir"?"s-revoir":s==="vu"?"s-vu":"";
+  function afficher(){
+    if(vue==="croise") return croise();
+    const v=filtrees().sort((a,b)=>{const x=String(a[tri.c]).localeCompare(String(b[tri.c]),"fr",{numeric:true});return tri.desc?-x:x;});
+    document.querySelectorAll("table.travaux th").forEach(th=>{th.classList.toggle("tri",th.dataset.c===tri.c);th.classList.toggle("desc",th.dataset.c===tri.c&&tri.desc);});
+    $("compte").textContent=v.length+" envoi(s) affiché(s) sur "+L.length;
+    $("lignes").innerHTML=v.map(l=>`<tr class="${classeStatut(l.statut)}" data-id="${esc(l.id)}">
+      <td><input type="checkbox" class="sel"></td><td>${fmt(l.date)}</td><td>${esc(l.classe)}</td><td>${esc(l.defi)}</td><td>${esc(l.eleves)}</td>
+      <td>${l.type==="monde"?"🌍 monde":"📄 fiche"}</td><td><a href="${esc(l.lien)}" target="_blank" rel="noopener">${esc(l.fichier)}</a></td>
+      <td><select class="statut">${["","vu","à revoir","validé"].map(s=>`<option value="${s}" ${l.statut===s?"selected":""}>${s||"—"}</option>`).join("")}</select></td>
+      <td><input type="text" class="note" value="${esc(l.note)}" placeholder="note…"></td></tr>`).join("");
+    $("tout").checked=false;
+  }
+  function croise(){
+    const v=filtrees(true), eleves=new Map();
+    v.forEach(l=>{(l.membres&&l.membres.length?l.membres:[{nom:l.eleves,prenom:"",classe:l.classe}]).forEach(m=>{
+      const cle=(m.classe||l.classe)+"|"+String(m.nom).toUpperCase()+" "+(m.prenom||"");
+      if(!eleves.has(cle)) eleves.set(cle,{});
+      const e=eleves.get(cle); (e[l.defi]=e[l.defi]||{fiche:0,monde:0})[l.type]++; });});
+    const cles=[...eleves.keys()].sort((a,b)=>a.localeCompare(b,"fr",{numeric:true}));
+    $("croise").innerHTML=`<tr><th>Classe</th><th>Élève</th>${DEFIS.map(d=>`<th>${d.code}</th>`).join("")}<th>Total</th></tr>`+
+      cles.map(k=>{const [cl,nom]=k.split("|"),e=eleves.get(k);let tot=0;
+        return `<tr><td class="nom">${esc(cl)}</td><td class="nom">${esc(nom)}</td>`+DEFIS.map(d=>{const x=e[d.code];if(!x)return "<td></td>";tot++;
+          return `<td class="ok" data-defi="${d.code}" data-classe="${esc(cl)}" style="cursor:pointer">${x.fiche?"✔":""}${x.monde?"🌍":""}</td>`;}).join("")+`<td><b>${tot}</b></td></tr>`;}).join("")
+      +(cles.length?"":`<tr><td colspan="21">Aucun envoi pour ces filtres.</td></tr>`);
+  }
+  document.querySelector("table.travaux thead").addEventListener("click",ev=>{const th=ev.target.closest("th");if(!th||th.dataset.c==="sel")return;
+    tri=tri.c===th.dataset.c?{c:tri.c,desc:!tri.desc}:{c:th.dataset.c,desc:th.dataset.c==="date"};afficher();});
+  ["fClasse","fDefi","fType","fStatut","fDu","fAu","fNom"].forEach(id=>$(id).addEventListener("input",afficher));
+  $("tout").addEventListener("change",ev=>document.querySelectorAll("#lignes .sel").forEach(c=>c.checked=ev.target.checked));
+  // statut et note : enregistrés dans le registre
+  $("lignes").addEventListener("change",async ev=>{
+    const tr=ev.target.closest("tr"); if(!tr||!ev.target.matches(".statut,.note")) return;
+    const l=L.find(x=>x.id===tr.dataset.id); const champ=ev.target.matches(".statut")?"statut":"note";
+    l[champ]=ev.target.value; if(champ==="statut") tr.className=classeStatut(l.statut);
+    try{ await appel({action:"statut",id:l.id,[champ]:l[champ]}); }catch(e){ alert("Non enregistré : "+e.message); }
+  });
+  $("zip").addEventListener("click",async()=>{
+    const ids=[...document.querySelectorAll("#lignes .sel:checked")].map(c=>c.closest("tr").dataset.id);
+    const info=$("zipInfo"); if(!ids.length){info.textContent="Cochez d'abord des lignes.";return;}
+    info.textContent="Préparation du zip ("+ids.length+" fichiers)…";
+    try{ const j=await appel({action:"zip",ids});
+      const b=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0)), a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([b],{type:"application/zip"}));
+      const c=$("fClasse").value,d=$("fDefi").value; a.download=["Travaux",c,d].filter(Boolean).join("_")+".zip";
+      document.body.appendChild(a);a.click();a.remove(); info.textContent="✔ Zip téléchargé.";
+    }catch(e){ info.textContent="Échec : "+e.message; }
+  });
+  $("croise").addEventListener("click",ev=>{const td=ev.target.closest("td[data-defi]");if(!td)return;
+    $("fClasse").value=td.dataset.classe;$("fDefi").value=td.dataset.defi;basculer("liste");});
+  function basculer(v){vue=v;document.querySelectorAll(".onglets [data-vue]").forEach(b=>b.classList.toggle("actif",b.dataset.vue===v));
+    $("vueListe").hidden=v!=="liste";$("vueCroise").hidden=v!=="croise";afficher();}
+  document.querySelector(".onglets").addEventListener("click",ev=>{const b=ev.target.closest("[data-vue]");if(b)basculer(b.dataset.vue);});
+  $("rafraichir").addEventListener("click",()=>charger().catch(e=>alert(e.message)));
+  $("f").addEventListener("submit",ev=>{ev.preventDefault();entrer($("mdp").value);});
+  const m=sessionStorage.getItem("prof"); if(m) entrer(m);
+})();
+</script>
+</body></html>
