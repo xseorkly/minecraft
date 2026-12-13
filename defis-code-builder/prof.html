@@ -32,7 +32,7 @@
 <li>Ctrl + A, puis Ctrl + V, puis ▶ (lancer). Ferme Code Builder et teste dans le chat.</li></ol></div><div id="liste"></div><pre class="code" id="code" hidden></pre></section>
 </div>
 </main>
-<script src="data/defis.js"></script>
+<script>document.write('<script src="data/defis.js?t='+Date.now()+'"><\/script>');</script>
 <script>
 (function(){
   const msg=document.getElementById("message");
@@ -43,7 +43,7 @@
     return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(PROF.sel),iterations:PROF.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
   }
   async function dechiffre(nom){
-    const r=await fetch("prof/"+nom+".bin"); if(!r.ok) throw new Error("fichier absent");
+    const r=await fetch("prof/"+nom+".bin",{cache:"no-store"}); if(!r.ok) throw new Error("fichier absent");
     const b=new Uint8Array(await r.arrayBuffer());
     return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},CLE,b.slice(12)));
   }

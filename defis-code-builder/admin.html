@@ -54,7 +54,7 @@ table.travaux select,table.travaux input[type=text]{font-size:.88rem;padding:3px
 </div>
 </main>
 <script src="config.js"></script>
-<script src="data/defis.js"></script>
+<script>document.write('<script src="data/defis.js?t='+Date.now()+'"><\/script>');</script>
 <script>
 (function(){
   const C=window.CONFIG||{}, msg=document.getElementById("message");
