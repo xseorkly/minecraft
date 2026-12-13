@@ -176,9 +176,11 @@
     PDF.push({ algo: L });
   }
 
-  add(sous("J'ouvre mon programme de départ dans Code Builder", false));
-  add(D.ouvrir.etapes.length > 1 ? liste(D.ouvrir.etapes, true) : `<p>${esc(D.ouvrir.etapes[0])}</p>`);
-  add(`<p><strong>Le lien ne marche pas ?</strong> ${esc(D.ouvrir.secours)}</p>`);
+  add(sous("J'installe mon programme de départ dans Code Builder", false));
+  add(`<p><strong>Ton programme de départ, en Python :</strong></p><pre class="python" id="progDepart">${esc(D.depart_py)}</pre>
+    <p><button type="button" id="copier">📋 Copier le programme</button> <span id="copie" class="aide"></span></p>`);
+  add(liste(D.ouvrir.etapes, true));
+  add(`<p><strong>Code Builder refuse de passer en Blocs ?</strong> ${esc(D.ouvrir.secours)}</p>`);
   if (D.ouvrir.suite) add(`<p><strong>À la séance suivante :</strong> ${esc(D.ouvrir.suite)}</p>`);
 
   add(sous("Je complète les blocs", false));
@@ -245,6 +247,19 @@
     localStorage.setItem("eleve", JSON.stringify(ID));
   }));
   function v(id) { return document.getElementById(id).value.trim(); }
+
+  // ------------------------------------------------------------------ copier le programme de départ
+  document.getElementById("copier").addEventListener("click", async () => {
+    const info = document.getElementById("copie");
+    try {
+      await navigator.clipboard.writeText(D.depart_py);
+    } catch (e) {
+      const t = document.createElement("textarea");
+      t.value = D.depart_py; document.body.appendChild(t); t.select();
+      document.execCommand("copy"); t.remove();
+    }
+    info.textContent = "✔ Copié ! Dans Code Builder : onglet Python, Ctrl + A, puis Ctrl + V.";
+  });
 
   // ------------------------------------------------------------------ fiche et monde
   document.getElementById("ficheBtn").addEventListener("click", () => {
