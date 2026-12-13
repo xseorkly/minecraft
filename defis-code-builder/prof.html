@@ -21,7 +21,12 @@
 <div class="defi-prof"><strong>Outil qui fabrique les .mcworld sans le jeu (Python 3)</strong><button data-f="outil_zip" data-type="fichier" data-nom="outil_mcworld.zip">⬇ Zip</button></div>
 <p class="aide">Les mondes se téléchargent défi par défi ci-dessous. Double-clique sur un fichier .mcworld pour l'ouvrir dans Minecraft Education. Le monde corrigé contient la construction terminée, sans programme : le programme solution se colle dans Code Builder.</p>
 </section>
-<section class="bloc"><h2>Corrigés par défi</h2><div id="liste"></div><pre class="code" id="code" hidden></pre></section>
+<section class="bloc"><h2>Corrigés par défi</h2>
+<div class="aide"><strong>Faire marcher le défi corrigé en 1 minute</strong> (le programme n'est pas dans le monde, Minecraft ne l'enregistre pas) :
+<ol><li>Télécharge et ouvre le <em>Monde corrigé</em> du défi.</li>
+<li>Clique sur <em>📋 Copier le programme corrigé</em>.</li>
+<li>Dans le jeu : touche C, MakeCode, Nouveau projet, onglet Python.</li>
+<li>Ctrl + A, puis Ctrl + V, puis ▶ (lancer). Ferme Code Builder et teste dans le chat.</li></ol></div><div id="liste"></div><pre class="code" id="code" hidden></pre></section>
 </div>
 </main>
 <script src="data/defis.js"></script>
@@ -60,6 +65,7 @@
         div.innerHTML=`<strong>Défi ${d.code} · ${d.titre}</strong>
           <button data-f="${nn}" data-type="pdf">Fiche prof (PDF)</button>
           <a class="bouton secondaire" style="padding:6px 12px;font-size:.9rem;margin:0" href="fiches/${nn}.pdf" target="_blank">Fiche élève (PDF)</a>
+          <button data-f="${nn}_solution" data-type="copier" class="copier">📋 Copier le programme corrigé</button>
           <button data-f="${nn}_solution" data-type="py">Programme solution</button>
           <button data-f="${nn}_solution" data-type="fichier" data-nom="${nn}_solution.py">⬇ solution.py</button>
           <button data-f="${nn}_depart" data-type="py">Programme de départ</button>
@@ -75,7 +81,13 @@
     const b=ev.target.closest("button[data-f]"); if(!b) return;
     try{
       const o=await dechiffre(b.dataset.f);
-      if(b.dataset.type==="mcworld"||b.dataset.type==="fichier"){
+      if(b.dataset.type==="copier"){
+        const t=new TextDecoder().decode(o);
+        try{await navigator.clipboard.writeText(t);}
+        catch(e){const z=document.createElement("textarea");z.value=t;document.body.appendChild(z);z.select();document.execCommand("copy");z.remove();}
+        const avant=b.textContent;b.textContent="✔ Copié ! C, MakeCode, Python, Ctrl+A, Ctrl+V, ▶";
+        setTimeout(()=>{b.textContent=avant;},4000);
+      }else if(b.dataset.type==="mcworld"||b.dataset.type==="fichier"){
         const url=URL.createObjectURL(new Blob([o],{type:"application/octet-stream"}));
         const a=document.createElement("a");a.href=url;a.download=b.dataset.nom||b.dataset.f.replace("_monde","")+"_corrige.mcworld";
         document.body.appendChild(a);a.click();a.remove();
