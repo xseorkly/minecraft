@@ -18,6 +18,10 @@
   try { R = JSON.parse(localStorage.getItem(CLE_REP) || "{}"); } catch (e) { R = {}; }
   let ID = {};
   try { ID = JSON.parse(localStorage.getItem("eleve") || "{}"); } catch (e) { ID = {}; }
+  // Équipe de 1 à 3 élèves (ancienne sauvegarde : un seul élève {nom, prenom, classe})
+  let EQUIPE = Array.isArray(ID.membres) ? ID.membres : [{ nom: ID.nom || "", prenom: ID.prenom || "", classe: ID.classe || "" }];
+  if (!EQUIPE.length) EQUIPE = [{ nom: "", prenom: "", classe: "" }];
+  EQUIPE = EQUIPE.slice(0, 3);
   const val = k => (R[k] == null ? "" : String(R[k]));
 
   // ------------------------------------------------------------------ petits outils
@@ -177,8 +181,10 @@
   }
 
   add(sous("J'installe mon programme de départ dans Code Builder", false));
-  add(`<p><strong>Ton programme de départ, en Python :</strong></p><pre class="python" id="progDepart">${esc(D.depart_py)}</pre>
-    <p><button type="button" id="copier">📋 Copier le programme</button> <span id="copie" class="aide"></span></p>`);
+  add(`<p><strong>Ton programme de départ :</strong> le texte Python à copier et, à côté, les mêmes blocs. C'est ce que tu dois voir dans l'onglet « Blocs » ; si le copier-coller ne marche pas, tu peux aussi reproduire ces blocs à la main.</p>
+    <div class="deux-col"><div><pre class="python" id="progDepart">${esc(D.depart_py)}</pre>
+    <p><button type="button" id="copier">📋 Copier le programme</button> <span id="copie" class="aide"></span></p></div>
+    <div>${D.depart_img ? `<img class="blocs" src="${D.depart_img}" alt="Les mêmes blocs MakeCode">` : ""}</div></div>`);
   add(liste(D.ouvrir.etapes, true));
   add(`<p><strong>Code Builder refuse de passer en Blocs ?</strong> ${esc(D.ouvrir.secours)}</p>`);
   if (D.ouvrir.suite) add(`<p><strong>À la séance suivante :</strong> ${esc(D.ouvrir.suite)}</p>`);
@@ -222,11 +228,9 @@
     <p class="aide">Pour repartir de zéro, télécharge à nouveau le monde du défi en haut de la page.</p></section>`);
 
   add(`<section class="bloc envoi"><h2>J'envoie mon travail</h2>
-    <div class="identite">
-      <label>Nom ${`<input type="text" id="nom" value="${esc(ID.nom || "")}" autocomplete="family-name">`}</label>
-      <label>Prénom <input type="text" id="prenom" value="${esc(ID.prenom || "")}" autocomplete="given-name"></label>
-      <label>Classe <input type="text" id="classe" value="${esc(ID.classe || "")}" placeholder="ex. 4B"></label>
-    </div>
+    <p>Tu peux travailler seul ou en équipe de 2 ou 3 élèves : chaque élève de l'équipe écrit son nom, son prénom et sa classe.</p>
+    <div id="equipe"></div>
+    <p><button type="button" class="secondaire" id="ajouter">➕ Ajouter un coéquipier</button></p>
     <p><button type="button" id="envoyer">📨 Générer le PDF et l'envoyer au professeur</button>
        <button type="button" class="secondaire" id="telecharger">⬇ Télécharger seulement mon PDF</button></p>
     <div id="message" role="status"></div></section>`);
@@ -259,10 +263,34 @@
     td.className = "case s" + s;
     enregistrer();
   });
-  ["nom", "prenom", "classe"].forEach(id => document.getElementById(id).addEventListener("input", () => {
-    ID = { nom: v("nom"), prenom: v("prenom"), classe: v("classe") };
-    localStorage.setItem("eleve", JSON.stringify(ID));
-  }));
+  const zoneEquipe = document.getElementById("equipe");
+  const bAjouter = document.getElementById("ajouter");
+  const garderEquipe = () => localStorage.setItem("eleve", JSON.stringify({ membres: EQUIPE }));
+  function dessinerEquipe() {
+    zoneEquipe.innerHTML = EQUIPE.map((m, i) => `<div class="identite membre" data-i="${i}">
+      <label>Nom${EQUIPE.length > 1 ? " (élève " + (i + 1) + ")" : ""}<input type="text" data-m="nom" value="${esc(m.nom)}" autocomplete="off"></label>
+      <label>Prénom<input type="text" data-m="prenom" value="${esc(m.prenom)}" autocomplete="off"></label>
+      <label>Classe<input type="text" data-m="classe" value="${esc(m.classe)}" placeholder="ex. 4B" autocomplete="off"></label>
+      ${i > 0 ? `<button type="button" class="secondaire retirer" title="Retirer cet élève">✕ Retirer</button>` : ""}</div>`).join("");
+    bAjouter.hidden = EQUIPE.length >= 3;
+  }
+  zoneEquipe.addEventListener("input", ev => {
+    const el = ev.target, ligne = el.closest(".membre");
+    if (!ligne || !el.dataset.m) return;
+    EQUIPE[+ligne.dataset.i][el.dataset.m] = el.value;
+    garderEquipe();
+  });
+  zoneEquipe.addEventListener("click", ev => {
+    const b = ev.target.closest(".retirer"); if (!b) return;
+    EQUIPE.splice(+b.closest(".membre").dataset.i, 1); garderEquipe(); dessinerEquipe();
+  });
+  bAjouter.addEventListener("click", () => {
+    if (EQUIPE.length >= 3) return;
+    // un coéquipier est souvent de la même classe
+    EQUIPE.push({ nom: "", prenom: "", classe: EQUIPE[0].classe || "" }); garderEquipe(); dessinerEquipe();
+    zoneEquipe.querySelectorAll(".membre")[EQUIPE.length - 1].querySelector("input").focus();
+  });
+  dessinerEquipe();
   function v(id) { return document.getElementById(id).value.trim(); }
 
   // ------------------------------------------------------------------ copier le programme de départ
@@ -341,7 +369,8 @@
     // En-tête
     texte(`Défi ${D.code} · ${D.titre}`, { gras: true, taille: 16, apres: 1 });
     texte(`${NIV} · ${D.notion}`, { ital: true });
-    texte(`Élève : ${ident.nom.toUpperCase()} ${ident.prenom}   ·   Classe : ${ident.classe}   ·   ${new Date().toLocaleString("fr-FR")}`, { gras: true, apres: 3 });
+    texte((ident.membres.length > 1 ? "Équipe : " : "Élève : ") + ident.texte, { gras: true, apres: 0.5 });
+    texte(new Date().toLocaleString("fr-FR"), { apres: 3 });
     doc.setDrawColor(150); doc.line(M, y, M + W, y); y += 4;
 
     for (const b of PDF) {
@@ -408,22 +437,34 @@
     const pages = doc.getNumberOfPages();
     for (let p = 1; p <= pages; p++) {
       doc.setPage(p); doc.setFontSize(8); doc.setTextColor(120); doc.setFont("helvetica", "normal");
-      doc.text(nettoie(`Défi ${D.code} · ${ident.nom.toUpperCase()} ${ident.prenom} · ${ident.classe} · page ${p}/${pages}`), M, 292);
+      doc.text(nettoie(`Défi ${D.code} · ${ident.court} · page ${p}/${pages}`), M, 292);
     }
     return doc;
   }
 
   const sansAccents = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-|-$/g, "");
   function identite() {
-    const ident = { nom: v("nom"), prenom: v("prenom"), classe: v("classe") };
-    if (!ident.nom || !ident.prenom || !ident.classe) {
-      dire("Écris ton nom, ton prénom et ta classe avant d'envoyer.", "erreur");
-      document.getElementById(!ident.nom ? "nom" : !ident.prenom ? "prenom" : "classe").focus();
-      return null;
+    const membres = EQUIPE.map(m => ({ nom: m.nom.trim(), prenom: m.prenom.trim(), classe: m.classe.trim() }));
+    for (let i = 0; i < membres.length; i++) {
+      const m = membres[i];
+      if (!m.nom || !m.prenom || !m.classe) {
+        dire(membres.length > 1 ? `Élève ${i + 1} : écris le nom, le prénom et la classe (ou retire cette ligne).`
+          : "Écris ton nom, ton prénom et ta classe avant d'envoyer.", "erreur");
+        zoneEquipe.querySelectorAll(".membre")[i].querySelector(`[data-m="${!m.nom ? "nom" : !m.prenom ? "prenom" : "classe"}"]`).focus();
+        return null;
+      }
     }
-    return ident;
+    return {
+      membres,
+      classe: membres[0].classe,
+      nom: membres.map(m => m.nom.toUpperCase()).join(", "),
+      prenom: membres.map(m => m.prenom).join(", "),
+      texte: membres.map(m => `${m.nom.toUpperCase()} ${m.prenom} (${m.classe})`).join(", "),
+      court: membres.map(m => `${m.nom.toUpperCase()} ${m.prenom}`).join(", ") + " · " + [...new Set(membres.map(m => m.classe))].join(", ")
+    };
   }
-  const nomFichier = ident => `${NN}_${sansAccents(ident.classe)}_${sansAccents(ident.nom.toUpperCase())}_${sansAccents(ident.prenom)}.pdf`;
+  const nomFichier = ident => `${NN}_${sansAccents(ident.classe)}_` +
+    ident.membres.map(m => sansAccents(m.nom.toUpperCase()) + "-" + sansAccents(m.prenom)).join("_") + ".pdf";
 
   document.getElementById("telecharger").addEventListener("click", async () => {
     const ident = identite(); if (!ident) return;
@@ -448,7 +489,7 @@
       const rep = await fetch(C.URL_ENVOI, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ cle: C.CLE, defi: D.code, niveau: NIV, classe: ident.classe, nom: ident.nom, prenom: ident.prenom, fichier: nomFichier(ident), pdf: b64 })
+        body: JSON.stringify({ cle: C.CLE, defi: D.code, niveau: NIV, classe: ident.classe, nom: ident.nom, prenom: ident.prenom, membres: ident.membres, fichier: nomFichier(ident), pdf: b64 })
       });
       const r = await rep.json();
       if (!r.ok) throw new Error(r.erreur || "refusé");

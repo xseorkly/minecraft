@@ -76,3 +76,6 @@ pre.code{background:#1e1e1e;color:#e6e6e6;padding:12px;border-radius:8px;overflo
 footer{text-align:center;font-size:.85rem;color:#777;padding:20px}
 footer a{color:#777}
 .encadre{background:#fff8e1;border:2px solid #ffb300;border-radius:8px;padding:12px 16px;margin:12px 0}.encadre ul{margin:.4em 0 .6em}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.deux-col pre{margin-top:0;white-space:pre-wrap}@media (max-width:800px){.deux-col{grid-template-columns:1fr}}
+.membre{border-left:4px solid var(--niv);padding:6px 0 6px 10px;margin:8px 0;align-items:end}.membre .retirer{align-self:end;padding:6px 10px;font-size:.85rem}
+.identite.membre{grid-template-columns:1fr 1fr 1fr 7.5em}@media (max-width:700px){.identite.membre{grid-template-columns:1fr}}
