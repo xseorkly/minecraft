@@ -56,6 +56,9 @@ pre.python{background:#1e1e1e;color:#e6e6e6;padding:12px;border-radius:8px;overf
 .identite label{display:flex;flex-direction:column;font-weight:600}
 button{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;background:var(--niv);color:#fff;margin:6px 8px 0 0}
 button.secondaire{background:#fff;color:var(--niv);border:2px solid var(--niv)}
+button.danger{background:#fff;color:#b3261e;border:2px solid #b3261e}
+button.suppr{background:none;border:none;margin:0;padding:.2em .4em;font-size:1.1em;cursor:pointer;color:#b3261e}
+button.suppr:hover{background:#fde8e6;border-radius:6px}
 button:disabled{opacity:.5;cursor:wait}
 #message{margin-top:10px;font-weight:600}
 .ok{color:#2e7d32}.erreur{color:#c62828}
